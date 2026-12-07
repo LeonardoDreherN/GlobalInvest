@@ -614,6 +614,13 @@ fieldset { margin: 0; min-width: 0; }
 .footer-credits { flex-basis: 100%; margin-top: 2px; font-size: 0.72rem; opacity: .62; }
 .footer-credits a { text-decoration: underline; text-underline-offset: 2px; }
 .footer-credits a:hover { color: #fff; }
+.credits-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.credits-list li { display: flex; gap: 14px; align-items: center; }
+.cred-thumb { flex: 0 0 96px; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: var(--ink-2); }
+.cred-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.credits-list strong { display: block; font-size: 0.95rem; }
+.credits-list span { font-size: 0.82rem; color: var(--muted); }
+.credits-list a { text-decoration: underline; text-underline-offset: 2px; }
 .footer-social { display: flex; gap: 16px; }
 .footer-social .icon { width: 19px; height: 19px; }
 
