@@ -16,6 +16,11 @@
       "permanent": true
     },
     {
+      "source": "/produto/produto-o-seu-maior-patrimonio",
+      "destination": "/o-seu-maior-patrimonio/",
+      "permanent": true
+    },
+    {
       "source": "/publicacao/:slug.html",
       "destination": "/publicacao/:slug",
       "permanent": true

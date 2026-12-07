@@ -2,9 +2,9 @@
 declare(strict_types=1);
 require_once __DIR__ . '/app/bootstrap.php';
 header('Content-Type: application/xml; charset=utf-8');
-$urls = ['/','/solucoes.html','/ecommerce.html','/desenvolvimento.html','/logistica.html','/mentorias.html','/seu-negocio.html','/quem-somos.html','/conteudos.html','/contato.html','/privacidade.html','/politicas-de-uso.html','/da-ideia-ao-lucro/','/ebook-gratuito/'];
+$urls = ['/','/solucoes.html','/ecommerce.html','/desenvolvimento.html','/logistica.html','/mentorias.html','/seu-negocio.html','/quem-somos.html','/conteudos.html','/contato.html','/privacidade.html','/politicas-de-uso.html','/livros-e-ebooks.html','/da-ideia-ao-lucro/','/trabalhe-pouco-ganhe-muito/','/o-seu-maior-patrimonio/','/ebook-gratuito/'];
 
-try { foreach (db()->query("SELECT slug FROM products WHERE status='published'") as $r) { if ($r['slug'] === 'produto-ideia-ao-lucro') continue; $urls[] = '/produto/' . rawurlencode($r['slug']); } } catch (Throwable $e) {}
+try { foreach (db()->query("SELECT slug FROM products WHERE status='published'") as $r) { if (in_array($r['slug'], ['produto-ideia-ao-lucro', 'Produto-Ebooks', 'produto-o-seu-maior-patrimonio'], true)) continue; $urls[] = '/produto/' . rawurlencode($r['slug']); } } catch (Throwable $e) {}
 try { foreach (db()->query("SELECT slug FROM publications WHERE status='published'") as $r) $urls[] = '/publicacao/' . rawurlencode($r['slug']); } catch (Throwable $e) {}
 try { foreach (db()->query("SELECT slug FROM blog_posts WHERE status='published'") as $r) $urls[] = '/blog/' . rawurlencode($r['slug']); } catch (Throwable $e) {}
 
