@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(SRC, "..");
 const BASE_URL = "https://globalinvestbrasil.com";
-const ASSET_VERSION = "2026-10-28";
+const ASSET_VERSION = "2026-12-07";
 
 const SITE = {
   email: "contato@globalinvestbrasil.com",
@@ -176,10 +176,10 @@ ${meta.head || ""}
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${ogImage}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.svg?v=${ASSET_VERSION}" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=${ASSET_VERSION}" sizes="any">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=${ASSET_VERSION}">
+<link rel="manifest" href="/site.webmanifest?v=${ASSET_VERSION}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap">

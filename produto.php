@@ -92,8 +92,8 @@ function pd_buy(string $url, string $attrs, string $label, string $extra, string
 <meta property="og:url" content="<?= h($canonical) ?>">
 <meta property="og:image" content="<?= h($ogImage) ?>">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg?v=<?= SITE_ASSET_VERSION ?>" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=<?= SITE_ASSET_VERSION ?>" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&display=swap">
