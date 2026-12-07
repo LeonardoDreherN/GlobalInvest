@@ -143,6 +143,7 @@ function footer() {
   <div class="wrap footer-bottom">
     <p>© ${year} Global Invest Brasil. Todos os direitos reservados.</p>
     <p class="footer-legal"><a href="/privacidade.html">Política de privacidade</a><a href="/politicas-de-uso.html">Políticas de uso</a></p>
+    <p class="footer-credits">Fotografias de <a href="https://unsplash.com/@theretrostoreuk?utm_source=globalinvestbrasil&utm_medium=referral" target="_blank" rel="noopener">The Retro Store</a>, <a href="https://unsplash.com/@sigmund?utm_source=globalinvestbrasil&utm_medium=referral" target="_blank" rel="noopener">Compagnons</a> e <a href="https://unsplash.com/@avtar9w?utm_source=globalinvestbrasil&utm_medium=referral" target="_blank" rel="noopener">Avtar Singh</a> na <a href="https://unsplash.com/?utm_source=globalinvestbrasil&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>.</p>
     ${social ? `<p class="footer-social">${social}</p>` : ""}
   </div>
 </footer>`;

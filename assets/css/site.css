@@ -611,6 +611,9 @@ fieldset { margin: 0; min-width: 0; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line-ink); font-size: 0.78rem; color: var(--on-ink-muted); }
 .footer-legal { display: flex; gap: 20px; }
 .footer-legal a:hover, .footer-social a:hover { color: #fff; }
+.footer-credits { flex-basis: 100%; margin-top: 2px; font-size: 0.72rem; opacity: .62; }
+.footer-credits a { text-decoration: underline; text-underline-offset: 2px; }
+.footer-credits a:hover { color: #fff; }
 .footer-social { display: flex; gap: 16px; }
 .footer-social .icon { width: 19px; height: 19px; }
 
