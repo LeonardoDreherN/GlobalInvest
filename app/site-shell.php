@@ -1,6 +1,6 @@
 <?php
 // Gerado por _src/build.mjs — não edite à mão.
-const SITE_ASSET_VERSION = '2026-12-08';
+const SITE_ASSET_VERSION = '2026-12-08b';
 function site_header(string $active = ''): string { return '<header class="site-header" data-header>
   <div class="wrap header-row">
     <a class="brand " href="/" aria-label="Global Invest Brasil, início"><picture><source srcset="/assets/images/site/logo-gib.webp" type="image/webp"><img class="brand-mark" src="/assets/images/site/logo-gib.png" alt="" width="159" height="144"></picture><span class="brand-name">Global Invest <b>Brasil</b></span></a>
