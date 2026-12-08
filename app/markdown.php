@@ -26,6 +26,14 @@ function md_sanitize_html(string $html): string {
     return $html;
 }
 
+function md_video_embed(string $id, string $caption = ''): string {
+    $id = htmlspecialchars($id, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $label = $caption !== '' ? md_inline($caption) : '';
+    $title = $caption !== '' ? htmlspecialchars($caption, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : 'Vídeo do YouTube';
+    return '<figure class="video-embed"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/' . $id . '?rel=0" title="' . $title . '" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+        . ($label !== '' ? '<figcaption>' . $label . '</figcaption>' : '') . '</figure>';
+}
+
 function md_inline(string $text): string {
     $text = htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $text = preg_replace_callback('/`([^`]+)`/', fn($m) => '<code>' . $m[1] . '</code>', $text) ?? $text;
@@ -61,6 +69,13 @@ function md_to_html(?string $src): string {
             while ($i < $n && !preg_match('/^```/', $lines[$i])) { $buf[] = $lines[$i]; $i++; }
             $i++;
             $out[] = '<pre><code>' . htmlspecialchars(implode("\n", $buf), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</code></pre>';
+            continue;
+        }
+
+        // Link do YouTube sozinho na linha vira player responsivo (opcional: "| legenda").
+        if (preg_match('#^\s*<?https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^\s>]*&)?v=|shorts/|live/|embed/)|youtu\.be/)([\w-]{11})[^\s>|]*>?\s*(?:\|\s*(.+))?$#i', $line, $m)) {
+            $out[] = md_video_embed($m[1], isset($m[2]) ? trim($m[2]) : '');
+            $i++;
             continue;
         }
 

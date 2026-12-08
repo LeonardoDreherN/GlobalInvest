@@ -418,6 +418,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .offer { display: grid; grid-template-columns: 200px minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
 .offer figure { margin: 0; background: var(--ink); }
 .offer figure img { width: 100%; height: 100%; object-fit: cover; }
+.offer figure picture { display: contents; }
 .offer .offer-body { padding: 30px; display: flex; flex-direction: column; gap: 12px; }
 .offer h3 { font-family: var(--f-display); font-size: 1.5rem; }
 .offer p { color: var(--muted); font-size: 0.93rem; }
@@ -570,6 +571,9 @@ fieldset { margin: 0; min-width: 0; }
 .prose img, .prose figure img { border-radius: 2px; }
 .prose figure { margin-inline: 0; }
 .prose figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+.prose .video-embed { margin-block: 2em; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; background: var(--ink); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .45); }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .prose table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
 .prose th, .prose td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
 .legal-intro { padding: 24px 28px; background: var(--paper-2); border-radius: 3px; }
@@ -661,6 +665,9 @@ fieldset { margin: 0; min-width: 0; }
 }
 
 @media (max-width: 960px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-news { grid-column: auto; }
+  .footer-contact a { white-space: nowrap; overflow-wrap: normal; }
   :root { --header-h: 72px; }
   .menu-toggle { display: grid; }
   .main-nav {
@@ -749,7 +756,8 @@ fieldset { margin: 0; min-width: 0; }
   .sol-media { aspect-ratio: 4 / 3; }
   .phase-btn strong { font-size: 1.1rem; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer-news, .footer-col:nth-of-type(3) { grid-column: 1 / -1; }
+  .footer-news, .footer-col:has(.footer-contact) { grid-column: 1 / -1; }
+  .footer-contact a { white-space: nowrap; overflow-wrap: normal; }
   .faq summary { font-size: 1.12rem; }
   .faq details p { padding-right: 0; }
 }

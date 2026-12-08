@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(SRC, "..");
 const BASE_URL = "https://globalinvestbrasil.com";
-const ASSET_VERSION = "2026-12-07c";
+const ASSET_VERSION = "2026-12-08";
 
 const SITE = {
   email: "contato@globalinvestbrasil.com",
@@ -143,7 +143,7 @@ function footer() {
   <div class="wrap footer-bottom">
     <p>© ${year} Global Invest Brasil. Todos os direitos reservados.</p>
     <p class="footer-legal"><a href="/privacidade.html">Política de privacidade</a><a href="/politicas-de-uso.html">Políticas de uso</a></p>
-    <p class="footer-credits">Fotografias de colaboradores da <a href="https://unsplash.com/?utm_source=globalinvestbrasil&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a> — <a href="/creditos.html">ver créditos</a>.</p>
+    <p class="footer-credits">Fotografias de colaboradores da <a href="https://unsplash.com/?utm_source=globalinvestbrasil&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a> e do <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> — <a href="/creditos.html">ver créditos</a>.</p>
     ${social ? `<p class="footer-social">${social}</p>` : ""}
   </div>
 </footer>`;
