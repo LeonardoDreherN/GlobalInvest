@@ -1033,3 +1033,23 @@ body:has(.buybar.is-on) .cookie { bottom: calc(84px + env(safe-area-inset-bottom
 .is-ink .parts b { color: #fff; }
 .phase .meta-box .link-arrow { display: flex; }
 .free-band.is-light { background: var(--ink-3); border: 1px solid var(--line-ink); }
+
+/* ---------- "Ler o artigo completo" nos artigos ---------- */
+.read-more { margin: 40px 0 0; }
+.read-more > summary {
+  list-style: none; cursor: pointer; user-select: none;
+  width: 100%; max-width: 360px;
+}
+.read-more > summary::-webkit-details-marker { display: none; }
+.read-more > summary::marker { content: ""; }
+.read-more > summary .rm-less { display: none; }
+.read-more[open] > summary .rm-more { display: none; }
+.read-more[open] > summary .rm-less { display: inline; }
+.rm-chev {
+  width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .35s var(--ease);
+}
+.read-more[open] > summary .rm-chev { transform: translateY(2px) rotate(-135deg); }
+.read-more-body { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }
+.read-more-body > :first-child { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .rm-chev { transition: none; } }

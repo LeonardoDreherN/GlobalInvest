@@ -223,6 +223,24 @@
     const heads = $$("h2", prose);
     heads.forEach((h, i) => { h.id = h.id || `secao-${i + 1}`; });
     toc.insertAdjacentHTML("beforeend", heads.map((h) => `<a href="#${h.id}">${h.textContent.replace(/^\d+\.\s*/, "")}</a>`).join(""));
+
+    /* Titulos que ficam dentro do "Ler o artigo completo" so existem com o
+       bloco aberto: abre antes de pular para eles. */
+    const abrirSecao = (id) => {
+      if (!id) return null;
+      const alvo = heads.find((h) => h.id === id);
+      const bloco = alvo && alvo.closest("details.read-more");
+      if (bloco && !bloco.open) bloco.open = true;
+      return alvo;
+    };
+    toc.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href^='#']");
+      if (a) abrirSecao(decodeURIComponent(a.hash.slice(1)));
+    });
+    if (location.hash) {
+      const alvo = abrirSecao(decodeURIComponent(location.hash.slice(1)));
+      if (alvo) requestAnimationFrame(() => alvo.scrollIntoView());
+    }
     if (!("IntersectionObserver" in window)) return;
     const links = $$("a", toc);
     const io = new IntersectionObserver((entries) => {

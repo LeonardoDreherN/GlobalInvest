@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(SRC, "..");
 const BASE_URL = "https://globalinvestbrasil.com";
-const ASSET_VERSION = "2026-12-08b";
+const ASSET_VERSION = "2026-12-09";
 
 const SITE = {
   email: "contato@globalinvestbrasil.com",

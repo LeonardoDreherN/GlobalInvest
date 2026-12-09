@@ -34,7 +34,12 @@ $desc = (string) (($p['seo_description'] ?? '') ?: ($p['excerpt'] ?? ''));
 $category = (string) ($p['category_name'] ?? '');
 $canonical = base_url() . ($isBlog ? '/blog/' : '/publicacao/') . rawurlencode($p['slug']);
 $ogImage = (string) ($p['image_url'] ?? '') ?: (base_url() . '/assets/images/globalinvest-social.jpg');
-$bodyHtml = md_to_html($p['content'] ?? '');
+$rawBody = (string) ($p['content'] ?? '');
+// Uma linha contendo apenas <!--mais--> divide o artigo: o que vem antes fica
+// visivel, o que vem depois entra atras do botao "Ler o artigo completo".
+$partes = preg_split('/^[ 	]*<!--\s*mais\s*-->[ 	]*$/mi', $rawBody, 2);
+$bodyHtml = md_to_html($partes[0]);
+$moreHtml = (isset($partes[1]) && trim($partes[1]) !== '') ? md_to_html($partes[1]) : '';
 ?><!doctype html>
 <html lang="pt-BR">
 <head>
@@ -96,7 +101,14 @@ $bodyHtml = md_to_html($p['content'] ?? '');
 <section class="band">
 <div class="wrap legal-layout">
 <nav class="toc" data-toc aria-label="Neste artigo"><h2>Neste artigo</h2></nav>
-<div class="prose" data-toc-source><?= $bodyHtml ?></div>
+<div class="prose" data-toc-source><?= $bodyHtml ?>
+<?php if ($moreHtml !== ''): ?>
+<details class="read-more" data-read-more>
+<summary class="btn btn-ghost-dark"><span class="rm-more">Ler o artigo completo</span><span class="rm-less">Mostrar menos</span><i class="rm-chev" aria-hidden="true"></i></summary>
+<div class="read-more-body"><?= $moreHtml ?></div>
+</details>
+<?php endif; ?>
+</div>
 </div>
 </section>
 </article>
