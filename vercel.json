@@ -81,6 +81,10 @@
       "destination": "https://globalinvest.onrender.com/migrate-jd-catalog.php"
     },
     {
+      "source": "/migrate-artigos-video.php",
+      "destination": "https://globalinvest.onrender.com/migrate-artigos-video.php"
+    },
+    {
       "source": "/publicacao/:slug",
       "destination": "https://globalinvest.onrender.com/publicacao/:slug"
     },
