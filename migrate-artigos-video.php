@@ -4,7 +4,7 @@ declare(strict_types=1);
  * Uso ÚNICO. Cria os artigos de vídeo em blog_posts a partir de
  * database/artigos-video.json. Exige login no /admin/.
  *
- * Entram como RASCUNHO (draft): nada vai ao ar sem você revisar e publicar
+ * Entram já PUBLICADOS: aparecem na aba Artigos de /conteudos.html na hora.
  * pelo painel. Rodar de novo não duplica — atualiza o artigo de mesmo slug,
  * e NÃO mexe no status, para não republicar o que você arquivou.
  *
@@ -33,7 +33,7 @@ $insert = $pdo->prepare(
         author_name, seo_title, seo_description, status, published_at)
      VALUES
        (:cat, :title, :slug, :excerpt, :content, :image_url, :image_alt,
-        :author, :seo_title, :seo_description, 'draft', NULL)"
+        :author, :seo_title, :seo_description, 'published', NOW())"
 );
 $update = $pdo->prepare(
     "UPDATE blog_posts SET
@@ -89,4 +89,5 @@ foreach ($artigos as $a) {
 
 echo "\n--------------------------------------------\n";
 echo "criados: {$novos}  |  atualizados: {$atualizados}  |  erros: {$erros}\n";
-echo "Revise em /admin/ e mude o status para 'published' quando aprovar.\n";
+echo "Pronto. Confira em /conteudos.html (aba Artigos) e edite em /admin/ se quiser.
+";
