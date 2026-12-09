@@ -74,7 +74,7 @@ foreach ($artigos as $a) {
         $atual = $existe->fetchColumn();
         if ($atual === false) {
             $insert->execute($dados);
-            echo "CRIADO    {$slug}  (rascunho)\n";
+            echo "CRIADO    {$slug}  (publicado)\n";
             $novos++;
         } else {
             $update->execute($dados);
