@@ -1053,3 +1053,16 @@ body:has(.buybar.is-on) .cookie { bottom: calc(84px + env(safe-area-inset-bottom
 .read-more-body { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }
 .read-more-body > :first-child { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .rm-chev { transition: none; } }
+
+/* ---------- Provas sociais: lojas no ar ---------- */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; }
+.case { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.case-shot { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+.case-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s var(--ease); }
+.case-shot:hover img { transform: scale(1.03); }
+.case-body { display: flex; flex-direction: column; gap: 12px; padding: 28px 30px 32px; flex: 1; }
+.case-tag { font: 600 0.72rem/1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.case-body h3 { font-family: var(--f-display); font-size: 1.5rem; font-weight: 400; line-height: 1.2; }
+.case-body > p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+.case-body .link-arrow { margin-top: auto; padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .case-shot img { transition: none; } }
