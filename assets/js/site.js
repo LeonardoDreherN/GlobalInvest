@@ -252,6 +252,75 @@
     heads.forEach((h) => io.observe(h));
   }
 
+  /* ---------- Showcase de lojas: um case por vez ---------- */
+  function initShowcase() {
+    $$("[data-showcase]").forEach((raiz) => {
+      const itens = $$("[data-sc-item]", raiz);
+      const botoes = $$("[data-sc-dot]", raiz);
+      if (itens.length < 2 || itens.length !== botoes.length) return;
+
+      const DURACAO = 8000;
+      raiz.style.setProperty("--sc-dur", `${DURACAO}ms`);
+      let atual = 0;
+      let timer = null;
+      let pausado = false;
+
+      const mostrar = (i) => {
+        atual = (i + itens.length) % itens.length;
+        itens.forEach((el, n) => {
+          const ativo = n === atual;
+          el.hidden = !ativo;
+          el.classList.toggle("is-active", ativo);
+          el.classList.remove("is-entering");
+          $$("a", el).forEach((a) => a.setAttribute("tabindex", ativo ? "0" : "-1"));
+          if (ativo) {
+            void el.offsetWidth; /* reinicia a animacao de entrada */
+            el.classList.add("is-entering");
+          }
+        });
+        botoes.forEach((b, n) => {
+          const ativo = n === atual;
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", ativo ? "true" : "false");
+          if (ativo) { void b.offsetWidth; b.classList.add("is-active"); }
+        });
+      };
+
+      const agendar = () => {
+        clearTimeout(timer);
+        if (reduceMotion || pausado) return;
+        timer = setTimeout(() => mostrar(atual + 1), DURACAO);
+      };
+      const ir = (i) => { mostrar(i); agendar(); };
+
+      botoes.forEach((b, n) => {
+        b.setAttribute("role", "tab");
+        b.addEventListener("click", () => ir(n));
+        b.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") { e.preventDefault(); ir(atual + 1); botoes[atual].focus(); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); ir(atual - 1); botoes[atual].focus(); }
+        });
+      });
+
+      const pausar = (estado) => { pausado = estado; if (estado) clearTimeout(timer); else agendar(); };
+      raiz.addEventListener("mouseenter", () => pausar(true));
+      raiz.addEventListener("mouseleave", () => pausar(false));
+      raiz.addEventListener("focusin", () => pausar(true));
+      raiz.addEventListener("focusout", () => pausar(false));
+      document.addEventListener("visibilitychange", () => pausar(document.hidden));
+
+      mostrar(0);
+      /* So comeca a girar quando a secao aparece na tela. */
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((e) => pausar(!e.isIntersecting));
+        }, { threshold: 0.25 }).observe(raiz);
+      } else {
+        agendar();
+      }
+    });
+  }
+
   /* ---------- Cookies (LGPD) e Meta Pixel ---------- */
   function initMetaPixel() {
     if (window.fbq) return;
@@ -300,6 +369,7 @@
     initContact();
     initCopy();
     initToc();
+    initShowcase();
     initCookies();
   });
 })();

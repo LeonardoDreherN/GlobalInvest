@@ -1054,15 +1054,108 @@ body:has(.buybar.is-on) .cookie { bottom: calc(84px + env(safe-area-inset-bottom
 .read-more-body > :first-child { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .rm-chev { transition: none; } }
 
-/* ---------- Provas sociais: lojas no ar ---------- */
-.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; }
-.case { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
-.case-shot { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-2); border-bottom: 1px solid var(--line); }
-.case-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s var(--ease); }
-.case-shot:hover img { transform: scale(1.03); }
-.case-body { display: flex; flex-direction: column; gap: 12px; padding: 28px 30px 32px; flex: 1; }
-.case-tag { font: 600 0.72rem/1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.case-body h3 { font-family: var(--f-display); font-size: 1.5rem; font-weight: 400; line-height: 1.2; }
-.case-body > p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
-.case-body .link-arrow { margin-top: auto; padding-top: 12px; }
-@media (prefers-reduced-motion: reduce) { .case-shot img { transition: none; } }
+/* ---------- Showcase de lojas (um case por vez) ---------- */
+.showcase {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding-block: clamp(72px, 9vw, 128px);
+  background: var(--ink); color: var(--on-ink);
+}
+.showcase-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.showcase-grid {
+  position: absolute; inset: -1px;
+  background-image:
+    linear-gradient(to right, rgba(238, 240, 236, .07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(238, 240, 236, .07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 10%, transparent 72%);
+}
+.showcase-glow {
+  position: absolute; left: 50%; top: -22%; width: min(1100px, 125%); aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(242, 106, 27, .30) 0%, rgba(242, 106, 27, .10) 36%, transparent 68%);
+  animation: sc-breathe 11s var(--ease) infinite alternate;
+}
+@keyframes sc-breathe {
+  from { opacity: .62; transform: translateX(-50%) scale(1); }
+  to   { opacity: 1;   transform: translateX(-50%) scale(1.12); }
+}
+.showcase-head { margin-bottom: clamp(36px, 4.5vw, 60px); }
+.showcase .eyebrow { color: var(--on-ink-muted); }
+.showcase-head .h2 { margin-top: 20px; max-width: 18ch; }
+
+.showcase-stage { display: grid; gap: clamp(32px, 4vw, 52px); }
+.showcase-frames { position: relative; }
+.sc-item[hidden] { display: none; }
+.sc-item {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px); align-items: center;
+}
+.sc-item.is-entering .sc-window, .sc-item.is-entering .sc-copy { animation: sc-in .55s var(--ease) both; }
+.sc-item.is-entering .sc-copy { animation-delay: .07s; }
+@keyframes sc-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Moldura de navegador */
+.sc-window {
+  display: block; border-radius: 10px; overflow: hidden;
+  background: #0f2326; border: 1px solid rgba(238, 240, 236, .16);
+  box-shadow: 0 30px 70px -32px rgba(0, 0, 0, .85);
+  transition: transform .5s var(--ease), border-color .5s var(--ease);
+}
+.sc-window:hover { transform: translateY(-5px); border-color: rgba(242, 106, 27, .55); }
+.sc-chrome {
+  display: flex; align-items: center; gap: 7px;
+  padding: 11px 16px; background: rgba(238, 240, 236, .05);
+  border-bottom: 1px solid rgba(238, 240, 236, .1);
+}
+.sc-chrome i { width: 9px; height: 9px; border-radius: 50%; background: rgba(238, 240, 236, .22); flex: none; }
+.sc-chrome i:first-child { background: rgba(242, 106, 27, .75); }
+.sc-chrome em {
+  margin-left: 12px; padding: 4px 14px; border-radius: 99px;
+  background: rgba(238, 240, 236, .07);
+  font: 500 0.74rem/1 var(--f-sans); font-style: normal; letter-spacing: .02em;
+  color: var(--on-ink-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sc-shot { display: block; aspect-ratio: 16 / 11; overflow: hidden; background: #0f2326; }
+.sc-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+/* Texto do case */
+.sc-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.sc-tag {
+  font: 600 0.72rem/1.4 var(--f-sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--orange-soft);
+}
+.sc-copy h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; }
+.sc-copy > p { color: var(--on-ink-muted); font-size: 1rem; line-height: 1.65; max-width: 46ch; }
+.sc-specs { list-style: none; margin: 6px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 34px; }
+.sc-specs li { display: grid; gap: 3px; }
+.sc-specs strong { font: 600 0.95rem/1.2 var(--f-sans); color: var(--on-ink); }
+.sc-specs span { font-size: 0.72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--on-ink-muted); }
+
+/* Navegação */
+.showcase-nav { display: flex; flex-wrap: wrap; gap: 14px; }
+.sc-dot {
+  flex: 1 1 180px; display: grid; gap: 12px;
+  padding: 0; background: none; border: 0; cursor: pointer; text-align: left;
+}
+.sc-dot-bar { display: block; height: 2px; background: rgba(238, 240, 236, .18); overflow: hidden; }
+.sc-dot-bar i { display: block; height: 100%; width: 0; background: var(--orange); }
+.sc-dot.is-active .sc-dot-bar i { animation: sc-fill var(--sc-dur, 8s) linear forwards; }
+@keyframes sc-fill { from { width: 0; } to { width: 100%; } }
+.sc-dot-name {
+  font: 600 0.84rem/1 var(--f-sans); letter-spacing: .02em;
+  color: var(--on-ink-muted); transition: color .35s var(--ease);
+}
+.sc-dot.is-active .sc-dot-name, .sc-dot:hover .sc-dot-name { color: var(--on-ink); }
+.sc-dot:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; }
+
+@media (max-width: 860px) {
+  .sc-item { grid-template-columns: 1fr; }
+  .sc-copy { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-glow { animation: none; }
+  .sc-item.is-entering .sc-window, .sc-item.is-entering .sc-copy { animation: none; }
+  .sc-dot.is-active .sc-dot-bar i { animation: none; width: 100%; }
+  .sc-window { transition: none; }
+}

@@ -42,38 +42,63 @@
   </div>
 </section>
 
-<section class="band is-paper-2" id="lojas">
+<section class="showcase" id="lojas" data-showcase>
+  <div class="showcase-bg" aria-hidden="true"><span class="showcase-grid"></span><span class="showcase-glow"></span></div>
   <div class="wrap">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="eyebrow">Lojas no ar</p>
-        <h2 class="h2">Projetos que já estão vendendo.</h2>
-      </div>
-      <p class="aside">Catálogos, públicos e operações bem diferentes entre si — e a mesma estrutura por trás: loja, integrações e números acompanhados de perto.</p>
+    <div class="showcase-head" data-reveal>
+      <p class="eyebrow">Lojas no ar</p>
+      <h2 class="h2">Projetos que já estão vendendo.</h2>
     </div>
-    <div class="cases">
-      <article class="case" data-reveal>
-        <a class="case-shot" href="https://brcrystals.com" target="_blank" rel="noopener">
-          <img src="/assets/images/cases/brcrystals.webp" alt="Bandeja de quartzo rosa com borda dourada, peça do catálogo da BR Crystals" loading="lazy" width="1400" height="1050">
-        </a>
-        <div class="case-body">
-          <p class="case-tag">Joias, semijoias e decoração em pedras naturais</p>
-          <h3>BR Crystals</h3>
-          <p>Catálogo de peças únicas, cada uma com peso, medidas e fotos próprias — o tipo de operação em que nenhum produto se repete. A loja vende para o Brasil e para fora, com moeda e idioma ajustados ao país de quem acessa.</p>
-          <a class="link-arrow" href="https://brcrystals.com" target="_blank" rel="noopener">Visitar brcrystals.com {{icon:arrow-up-right}}</a>
-        </div>
-      </article>
-      <article class="case" data-reveal style="--d:.08s">
-        <a class="case-shot" href="https://mariphabr.com.br" target="_blank" rel="noopener">
-          <img src="/assets/images/cases/maripha.webp" alt="Página inicial da loja virtual da Maripha" loading="lazy" width="1400" height="1050">
-        </a>
-        <div class="case-body">
-          <p class="case-tag">Moda feminina</p>
-          <h3>Maripha</h3>
-          <p>Coleções que mudam a cada estação, com lookbook, navegação por categoria e vitrine renovada sem depender de programador. O catálogo gira rápido e a loja precisa acompanhar esse ritmo.</p>
-          <a class="link-arrow" href="https://mariphabr.com.br" target="_blank" rel="noopener">Visitar mariphabr.com.br {{icon:arrow-up-right}}</a>
-        </div>
-      </article>
+
+    <div class="showcase-stage">
+      <div class="showcase-frames">
+        <article class="sc-item is-active" data-sc-item id="sc-brcrystals" role="tabpanel" aria-label="BR Crystals">
+          <a class="sc-window" href="https://brcrystals.com" target="_blank" rel="noopener" tabindex="-1">
+            <span class="sc-chrome" aria-hidden="true"><i></i><i></i><i></i><em>brcrystals.com</em></span>
+            <span class="sc-shot"><img src="/assets/images/cases/brcrystals.webp" alt="Página inicial da loja virtual da BR Crystals" loading="lazy" width="1600" height="1200"></span>
+          </a>
+          <div class="sc-copy">
+            <p class="sc-tag">Joias, semijoias e decoração em pedras naturais</p>
+            <h3>BR Crystals</h3>
+            <p>Catálogo de peças únicas: cada produto tem peso, medidas e fotos próprias, e nenhum se repete. A loja vende para o Brasil e para fora, com moeda e idioma ajustados ao país de quem acessa.</p>
+            <ul class="sc-specs">
+              <li><strong>Shopify</strong><span>Plataforma</span></li>
+              <li><strong>Multimoeda</strong><span>Venda internacional</span></li>
+              <li><strong>Peça única</strong><span>Modelo de catálogo</span></li>
+            </ul>
+            <a class="btn btn-line" href="https://brcrystals.com" target="_blank" rel="noopener">Visitar a loja {{icon:arrow-up-right}}</a>
+          </div>
+        </article>
+
+        <article class="sc-item" data-sc-item id="sc-maripha" role="tabpanel" aria-label="Maripha" hidden>
+          <a class="sc-window" href="https://mariphabr.com.br" target="_blank" rel="noopener" tabindex="-1">
+            <span class="sc-chrome" aria-hidden="true"><i></i><i></i><i></i><em>mariphabr.com.br</em></span>
+            <span class="sc-shot"><img src="/assets/images/cases/maripha.webp" alt="Página inicial da loja virtual da Maripha" loading="lazy" width="1600" height="1200"></span>
+          </a>
+          <div class="sc-copy">
+            <p class="sc-tag">Moda feminina</p>
+            <h3>Maripha</h3>
+            <p>Coleções que mudam a cada estação, com lookbook, navegação por categoria e vitrine renovada sem depender de programador. O catálogo gira rápido e a loja acompanha esse ritmo.</p>
+            <ul class="sc-specs">
+              <li><strong>Shopify</strong><span>Plataforma</span></li>
+              <li><strong>Sazonal</strong><span>Giro de catálogo</span></li>
+              <li><strong>Autonomia</strong><span>Vitrine editável</span></li>
+            </ul>
+            <a class="btn btn-line" href="https://mariphabr.com.br" target="_blank" rel="noopener">Visitar a loja {{icon:arrow-up-right}}</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="showcase-nav" role="tablist" aria-label="Escolha a loja">
+        <button class="sc-dot is-active" type="button" data-sc-dot aria-controls="sc-brcrystals" aria-selected="true">
+          <span class="sc-dot-bar"><i></i></span>
+          <span class="sc-dot-name">BR Crystals</span>
+        </button>
+        <button class="sc-dot" type="button" data-sc-dot aria-controls="sc-maripha" aria-selected="false">
+          <span class="sc-dot-bar"><i></i></span>
+          <span class="sc-dot-name">Maripha</span>
+        </button>
+      </div>
     </div>
   </div>
 </section>
