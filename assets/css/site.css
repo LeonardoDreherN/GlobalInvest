@@ -566,6 +566,8 @@ fieldset { margin: 0; min-width: 0; }
 .prose ol { list-style: decimal; }
 .prose li + li { margin-top: .5em; }
 .prose li::marker { color: var(--orange); }
+/* Artigos e publicações: texto justificado dos dois lados, com recuo na primeira linha de cada parágrafo. */
+.article-body > p, .article-body .read-more-body > p { text-align: justify; text-indent: 1.5em; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .prose a { overflow-wrap: anywhere; color: var(--orange-deep); text-decoration: underline; text-underline-offset: 3px; }
 .prose blockquote { margin-inline: 0; padding-left: 24px; border-left: 2px solid var(--orange); font-family: var(--f-display); font-size: 1.35rem; line-height: 1.45; }
 .prose img, .prose figure img { border-radius: 2px; }

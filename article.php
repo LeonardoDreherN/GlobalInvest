@@ -101,7 +101,7 @@ $moreHtml = (isset($partes[1]) && trim($partes[1]) !== '') ? md_to_html($partes[
 <section class="band">
 <div class="wrap legal-layout">
 <nav class="toc" data-toc aria-label="Neste artigo"><h2>Neste artigo</h2></nav>
-<div class="prose" data-toc-source><?= $bodyHtml ?>
+<div class="prose article-body" data-toc-source><?= $bodyHtml ?>
 <?php if ($moreHtml !== ''): ?>
 <details class="read-more" data-read-more>
 <summary class="btn btn-ghost-dark"><span class="rm-more">Ler o artigo completo</span><span class="rm-less">Mostrar menos</span><i class="rm-chev" aria-hidden="true"></i></summary>
