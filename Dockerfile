@@ -12,6 +12,10 @@ RUN apt-get update \
 # na memória do plano gratuito do Render.
 RUN printf '<IfModule mpm_prefork_module>\n  StartServers 2\n  MinSpareServers 2\n  MaxSpareServers 5\n  MaxRequestWorkers 10\n  MaxConnectionsPerChild 1000\n</IfModule>\n' > /etc/apache2/mods-available/mpm_prefork.conf
 
+# Envio de fotos pelo painel (admin/upload.php). O padrão do PHP (2 MB) é pouco para foto de celular;
+# o navegador já reduz a imagem antes de enviar, isto é só folga.
+RUN printf 'upload_max_filesize = 10M\npost_max_size = 12M\n' > /usr/local/etc/php/conf.d/uploads.ini
+
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 

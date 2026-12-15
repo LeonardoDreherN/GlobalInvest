@@ -176,7 +176,7 @@ if ($error): ?><p class="error"><?=h($error)?></p><?php endif; ?>
     </select></label>
     <label>Ordem de exibição<input type="number" name="sort_order" value="<?=h((string) $row['sort_order'])?>"></label>
 
-    <label class="full">URL da imagem<input type="text" name="image_url" value="<?=h($row['image_url'])?>" placeholder="/images/arquivo.png"></label>
+    <label class="full">Foto<input type="text" name="image_url" value="<?=h($row['image_url'])?>" data-upload></label>
     <label class="full">Chamada principal (headline, aceita <code>&lt;em&gt;</code>)<input type="text" name="headline" value="<?=h($row['headline'])?>"></label>
     <label class="full">Texto de apoio (lead)<textarea name="lead" rows="3"><?=h($row['lead'])?></textarea></label>
     <label class="full">Resumo curto (usado nas páginas de listagem)<textarea name="list_summary" rows="2"><?=h($row['list_summary'])?></textarea></label>

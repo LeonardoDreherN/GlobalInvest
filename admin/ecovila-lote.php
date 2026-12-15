@@ -100,7 +100,7 @@ if ($error): ?><p class="error"><?=h($error)?></p><?php endif; ?>
     </div>
 
     <label class="full">Imagem (sugestão de construção)
-      <input type="text" name="image_url" id="eco-image" maxlength="500" value="<?=h($row['image_url'])?>" placeholder="assets/casa-verde.jpg ou https://...">
+      <input type="text" name="image_url" id="eco-image" maxlength="500" data-upload="nopreview" value="<?=h($row['image_url'])?>" placeholder="assets/casa-verde.jpg ou https://...">
       <small class="field-hint">Imagens que já existem no site: <code>assets/casa-verde.jpg</code> (Casa Jardim) · <code>assets/casa-frente.jpg</code> (Casa Horizonte). Também aceita um endereço <code>https://</code>.</small>
     </label>
     <div class="full"><img id="eco-image-preview" class="eco-preview" src="<?=h(eco_image_preview((string) $row['image_url']))?>" alt="Pré-visualização da imagem"<?=$row['image_url'] ? '' : ' hidden'?>></div>

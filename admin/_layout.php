@@ -88,4 +88,4 @@ function admin_header(string $title): void { $a=require_admin(); $path=basename(
 </div>
 </aside><main class="main"><div class="topbar"><h1><?=h($title)?></h1><div class="topbar-user"><div class="avatar"><?=h(admin_initials($a['name']))?></div><div class="who"><b><?=h($a['name'])?></b><span><?=h(admin_role_label($a['role'] ?? 'administrator'))?></span></div></div></div>
 <?php }
-function admin_footer(): void { echo '</main></div></body></html>'; }
+function admin_footer(): void { echo '</main></div><script src="/admin/admin-upload.js?v=1" defer></script></body></html>'; }

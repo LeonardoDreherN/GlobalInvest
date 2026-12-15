@@ -28,6 +28,15 @@ fica no Render, e o banco de dados (agora PostgreSQL, não mais MySQL) fica no S
    - `DB_PASSWORD` — a senha do Supabase
    - `DB_SSLMODE` — `require`
    - `SITE_URL` — a URL final do site (ex.: `https://globalinvestbr.com`)
+   - `SUPABASE_URL` — Supabase → Project Settings → API → Project URL
+     (ex.: `https://xxxxxxxxxxxx.supabase.co`)
+   - `SUPABASE_SERVICE_ROLE_KEY` — Supabase → Project Settings → API Keys → a chave
+     **secret** (`sb_secret_...`) ou, na aba "Legacy", a `service_role` (`eyJ...`).
+     Secreta: só no Render, nunca no site nem no GitHub.
+
+   As duas últimas ligam o botão **Escolher foto** do painel. As fotos vão para o
+   Supabase Storage, numa pasta pública `midia` que o painel cria sozinho no primeiro
+   envio. O disco do Render é apagado a cada deploy, então foto salva nele sumiria.
 4. Faça o deploy. Quando terminar, acesse `https://SEU-SERVICO.onrender.com/install.php`
    e crie o primeiro administrador (nome, e-mail, senha). Isso cria as tabelas no
    Supabase e o usuário admin.
