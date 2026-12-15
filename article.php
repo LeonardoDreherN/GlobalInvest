@@ -35,11 +35,14 @@ $category = (string) ($p['category_name'] ?? '');
 $canonical = base_url() . ($isBlog ? '/blog/' : '/publicacao/') . rawurlencode($p['slug']);
 $ogImage = (string) ($p['image_url'] ?? '') ?: (base_url() . '/assets/images/globalinvest-social.jpg');
 $rawBody = (string) ($p['content'] ?? '');
-// Uma linha contendo apenas <!--mais--> divide o artigo: o que vem antes fica
-// visivel, o que vem depois entra atras do botao "Ler o artigo completo".
-$partes = preg_split('/^[ 	]*<!--\s*mais\s*-->[ 	]*$/mi', $rawBody, 2);
+// Uma linha contendo apenas [ver mais] (ou o formato antigo <!--mais-->) divide o
+// artigo: o que vem antes fica visivel, o que vem depois entra atras do botao
+// "Ler o artigo completo". O botao "Marcar 'Ver mais' aqui" do painel insere essa linha.
+$marcaMais = '/^[ \t]*(?:<!--\s*mais\s*-->|\[\s*(?:ver|leia|ler)\s+mais\s*\])[ \t]*$/mi';
+$partes = preg_split($marcaMais, $rawBody, 2);
 $bodyHtml = md_to_html($partes[0]);
-$moreHtml = (isset($partes[1]) && trim($partes[1]) !== '') ? md_to_html($partes[1]) : '';
+$resto = isset($partes[1]) ? (string) preg_replace($marcaMais, '', $partes[1]) : '';
+$moreHtml = trim($resto) !== '' ? md_to_html($resto) : '';
 ?><!doctype html>
 <html lang="pt-BR">
 <head>
