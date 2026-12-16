@@ -22,9 +22,9 @@
     return contentPromise;
   };
 
-  const postCard = (item, lead = false) => {
+  const postCard = (item) => {
     const img = safeUrl(item.image);
-    return `<a class="post${lead ? " is-lead" : ""}" href="${esc(safeUrl(item.link) || "#")}">
+    return `<a class="post" href="${esc(safeUrl(item.link) || "#")}">
       ${img ? `<div class="post-media"><img src="${esc(img)}" alt="${esc(item.image_alt || "")}" loading="lazy"></div>` : ""}
       <div class="post-body">
         ${item.category ? `<span class="post-cat">${esc(item.category)}</span>` : ""}
@@ -71,8 +71,7 @@
           : `<div class="empty"><h3>Novos artigos em breve</h3><p>Estamos preparando os próximos conteúdos. Assine a newsletter abaixo para receber quando forem publicados, ou veja os livros.</p></div>`;
         return;
       }
-      const lead = filter === "todos" && !q && list.length > 3;
-      feed.innerHTML = list.map((p, i) => postCard(p, lead && i === 0)).join("");
+      feed.innerHTML = list.map((p) => postCard(p)).join("");
     };
 
     chips.forEach((chip) => chip.addEventListener("click", () => {

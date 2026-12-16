@@ -509,10 +509,6 @@ fieldset { margin: 0; min-width: 0; }
 .search .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); }
 .search input { width: 100%; height: 46px; padding: 0 16px 0 42px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
 .feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.feed .post.is-lead { grid-column: span 2; flex-direction: row; }
-.feed .post.is-lead .post-media { flex: 1.2; aspect-ratio: auto; }
-.feed .post.is-lead .post-body { flex: 1; padding: 32px; }
-.feed .post.is-lead h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.8rem; line-height: 1.15; }
 .empty { grid-column: 1 / -1; padding: 56px 32px; text-align: center; border: 1px dashed rgba(19, 35, 38, .25); border-radius: 3px; color: var(--muted); }
 .empty h3 { font-family: var(--f-display); font-size: 1.6rem; color: var(--text); margin-bottom: 8px; }
 
@@ -710,7 +706,6 @@ fieldset { margin: 0; min-width: 0; }
   .also { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   .also a + a { border-left: 0; border-top: 1px solid var(--line-ink); }
   .post-grid, .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feed .post.is-lead { grid-column: 1 / -1; }
   .platforms-row { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-block: 22px; min-height: 0; }
   .platforms-label { grid-column: 1 / -1; padding: 0 0 14px; }
   .platform:first-of-type { border-left: 0; }
@@ -747,8 +742,6 @@ fieldset { margin: 0; min-width: 0; }
   .feature, .feature:nth-child(odd) { border-right: 0; padding: 24px 0 24px 22px; }
   .feature:nth-last-child(2) { border-bottom: 1px solid var(--line); }
   .post-grid, .feed { grid-template-columns: minmax(0, 1fr); }
-  .feed .post.is-lead { flex-direction: column; }
-  .feed .post.is-lead .post-media { aspect-ratio: 16 / 10; }
   .deliver { grid-template-columns: minmax(0, 1fr); }
   .form-row { grid-template-columns: minmax(0, 1fr); }
   .sol-row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 30px 0; }
