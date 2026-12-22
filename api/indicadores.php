@@ -64,6 +64,17 @@ function ind_fetch_all(array $urls): array {
     return $out;
 }
 
+/** Lê cotação, variação do dia e horário de uma resposta do Yahoo Finance (chart v8). */
+function ind_yahoo(?string $body): ?array {
+    $meta = json_decode($body ?? '', true)['chart']['result'][0]['meta'] ?? null;
+    if (!is_array($meta) || !is_numeric($meta['regularMarketPrice'] ?? null)) return null;
+    $price = (float) $meta['regularMarketPrice'];
+    $change = $meta['regularMarketChangePercent'] ?? null;
+    $prev = $meta['chartPreviousClose'] ?? $meta['previousClose'] ?? null;
+    if (!is_numeric($change) && is_numeric($prev) && (float) $prev > 0) $change = ($price / (float) $prev - 1) * 100;
+    return ['value' => $price, 'change' => is_numeric($change) ? round((float) $change, 3) : null, 'time' => (int) ($meta['regularMarketTime'] ?? 0) * 1000];
+}
+
 function ind_collect(): array {
     $urls = ['fx' => 'https://economia.awesomeapi.com.br/json/last/' . implode(',', array_map(fn($c) => $c . '-BRL', IND_CURRENCIES))];
     foreach (IND_INDICES as $id => $symbol) $urls[$id] = 'https://query1.finance.yahoo.com/v8/finance/chart/' . rawurlencode($symbol) . '?range=1d&interval=1d';
@@ -81,13 +92,24 @@ function ind_collect(): array {
     }
 
     foreach (IND_INDICES as $id => $symbol) {
-        $meta = json_decode($raw[$id] ?? '', true)['chart']['result'][0]['meta'] ?? null;
-        if (!is_array($meta) || !is_numeric($meta['regularMarketPrice'] ?? null)) continue;
-        $price = (float) $meta['regularMarketPrice'];
-        $change = $meta['regularMarketChangePercent'] ?? null;
-        $prev = $meta['chartPreviousClose'] ?? $meta['previousClose'] ?? null;
-        if (!is_numeric($change) && is_numeric($prev) && (float) $prev > 0) $change = ($price / (float) $prev - 1) * 100;
-        $items[$id] = ['value' => $price, 'change' => is_numeric($change) ? round((float) $change, 3) : null, 'kind' => 'pts', 'time' => (int) ($meta['regularMarketTime'] ?? 0) * 1000];
+        $q = ind_yahoo($raw[$id] ?? null);
+        if ($q) $items[$id] = $q + ['kind' => 'pts'];
+    }
+
+    // A AwesomeAPI às vezes recusa servidores na nuvem; aí as moedas que faltarem vêm do Yahoo.
+    $missing = array_values(array_filter(IND_CURRENCIES, fn($c) => !isset($items[$c])));
+    if ($missing) {
+        $yurls = [];
+        // Bitcoin não tem par em reais no Yahoo: vem em dólar e é convertido pelo dólar do momento.
+        foreach ($missing as $c) $yurls[$c] = 'https://query1.finance.yahoo.com/v8/finance/chart/' . rawurlencode($c === 'BTC' ? 'BTC-USD' : $c . 'BRL=X') . '?range=1d&interval=1d';
+        $btc = null;
+        foreach (ind_fetch_all($yurls) as $c => $body) {
+            $q = ind_yahoo($body);
+            if (!$q) continue;
+            if ($c === 'BTC') { $btc = $q; continue; }
+            $items[$c] = $q + ['kind' => 'brl'];
+        }
+        if ($btc && isset($items['USD'])) $items['BTC'] = ['value' => round($btc['value'] * $items['USD']['value'], 2), 'kind' => 'brl'] + $btc;
     }
 
     foreach (IND_BCB as $id => $serie) {

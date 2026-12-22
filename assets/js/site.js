@@ -400,6 +400,11 @@
       const res = await fetch("/api/indicadores", { headers: { Accept: "application/json" } });
       data = await res.json();
       if (!res.ok || !data.items || !Object.keys(data.items).length) throw new Error("sem dados");
+      // Resposta parcial (fonte de câmbio fora do ar no servidor): completa as moedas daqui.
+      if (!data.items.USD || !data.items.EUR) {
+        const fx = await fetchIndicatorsFallback().catch(() => null);
+        if (fx) data.items = { ...fx.items, ...data.items };
+      }
     } catch {
       data = await fetchIndicatorsFallback();
     }

@@ -1,6 +1,6 @@
 <?php
 // Gerado por _src/build.mjs — não edite à mão.
-const SITE_ASSET_VERSION = '2026-12-22';
+const SITE_ASSET_VERSION = '2026-12-22-2';
 function site_header(string $active = ''): string { return '<header class="site-header" data-header>
   <div class="topbar">
     <div class="wrap topbar-row">
