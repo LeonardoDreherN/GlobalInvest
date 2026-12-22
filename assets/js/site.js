@@ -1,6 +1,7 @@
 /*
  * Global Invest Brasil — interações do site.
- * Fala só com a API própria (/api/*); nenhuma credencial fica no navegador.
+ * Fala com a API própria (/api/*); nenhuma credencial fica no navegador. Única exceção:
+ * a cotação pública da AwesomeAPI, usada só se /api/indicadores falhar.
  */
 (() => {
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -356,12 +357,142 @@
     });
   }
 
+  /* ---------- Indicadores do mercado (faixa do topo e páginas de ferramentas) ----------
+   * Fonte: /api/indicadores (PHP no Render, com cache). Se a API estiver fora do ar,
+   * as moedas vêm direto da AwesomeAPI. O último resultado fica no navegador para a
+   * faixa aparecer preenchida já no carregamento seguinte. */
+  const IND_KEY = "gib:indicadores:v1";
+  const IND_TTL = 5 * 60 * 1000;
+  const ind = { data: null };
+
+  const fmtNum = (v, min, max = min) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: min, maximumFractionDigits: max });
+  function fmtIndicator(item, precise = false) {
+    if (!item || item.value == null) return "—";
+    const v = Number(item.value);
+    if (item.kind === "pct") return fmtNum(v, 2) + "%";
+    if (item.kind === "pts") return fmtNum(v, v >= 1000 ? 0 : 2);
+    // Reais: moedas fracas (iene, peso) pedem mais casas; bitcoin dispensa centavos.
+    const dec = v >= 1000 ? 0 : v < 0.1 ? 4 : precise ? 4 : 2;
+    return "R$ " + fmtNum(v, dec);
+  }
+  function fmtChange(c) {
+    if (c == null || !isFinite(c)) return { text: "", cls: "" };
+    const n = Number(c);
+    return { text: (n > 0 ? "+" : "") + fmtNum(n, 2) + "%", cls: n > 0.004 ? "up" : n < -0.004 ? "down" : "" };
+  }
+
+  async function fetchIndicatorsFallback() {
+    const pairs = ["USD", "EUR", "GBP", "ARS", "CNY", "JPY", "CHF", "CAD", "AUD", "BTC"];
+    const res = await fetch("https://economia.awesomeapi.com.br/json/last/" + pairs.map((p) => p + "-BRL").join(","));
+    if (!res.ok) throw new Error("indisponível");
+    const raw = await res.json();
+    const items = {};
+    pairs.forEach((p) => {
+      const q = raw[p + "BRL"];
+      if (q) items[p] = { value: parseFloat(q.bid), change: parseFloat(q.pctChange), kind: "brl", time: Number(q.timestamp) * 1000 };
+    });
+    return { updated: new Date().toISOString(), items };
+  }
+
+  async function loadIndicators() {
+    let data;
+    try {
+      const res = await fetch("/api/indicadores", { headers: { Accept: "application/json" } });
+      data = await res.json();
+      if (!res.ok || !data.items || !Object.keys(data.items).length) throw new Error("sem dados");
+    } catch {
+      data = await fetchIndicatorsFallback();
+    }
+    store.set(IND_KEY, JSON.stringify({ t: Date.now(), data }));
+    return data;
+  }
+
+  function publishIndicators(data) {
+    ind.data = data;
+    document.dispatchEvent(new CustomEvent("gib:indicadores", { detail: data }));
+  }
+
+  function initTicker() {
+    const ticker = $("[data-ticker]");
+    const move = ticker && $(".ticker-move", ticker);
+
+    const fitMarquee = () => {
+      if (!ticker) return;
+      const track = $(".ticker-track", move);
+      const clone = $(".ticker-track[aria-hidden]", move);
+      const overflow = !reduceMotion && track.scrollWidth > ticker.clientWidth;
+      if (overflow && !clone) {
+        const copy = track.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        $$("a", copy).forEach((a) => a.setAttribute("tabindex", "-1"));
+        move.appendChild(copy);
+      } else if (!overflow && clone) clone.remove();
+      ticker.classList.toggle("is-marquee", overflow);
+      ticker.style.setProperty("--tick-dur", Math.max(20, track.scrollWidth / 45) + "s");
+    };
+
+    const render = (data) => {
+      if (ticker) {
+        $$("[data-ind]", ticker).forEach((a) => {
+          const item = data.items?.[a.dataset.ind];
+          a.parentElement.hidden = !item;
+          if (!item) return;
+          $(".t-val", a).textContent = fmtIndicator(item);
+          const chg = fmtChange(item.change);
+          const el = $(".t-chg", a);
+          el.textContent = chg.text;
+          el.className = "t-chg " + chg.cls;
+        });
+        fitMarquee();
+      }
+      publishIndicators(data);
+    };
+
+    let cached = null;
+    try { cached = JSON.parse(store.get(IND_KEY) || "null"); } catch { /* cache inválido */ }
+    if (cached?.data) render(cached.data);
+
+    const refresh = () => loadIndicators().then(render).catch(() => { if (ticker && !cached) ticker.hidden = true; });
+    if (!cached || Date.now() - cached.t > IND_TTL) refresh();
+    else if (!ind.data) refresh();
+    setInterval(() => { if (document.visibilityState === "visible") refresh(); }, IND_TTL);
+
+    let rt;
+    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fitMarquee, 200); });
+  }
+
+  /* ---------- Menu "Indicadores e ferramentas" ---------- */
+  function initTools() {
+    const box = $("[data-tools]");
+    if (!box) return;
+    const btn = $(".tools-toggle", box);
+    const set = (open) => {
+      box.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); set(!box.classList.contains("is-open")); });
+    document.addEventListener("click", (e) => { if (!box.contains(e.target)) set(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && box.classList.contains("is-open")) { set(false); btn.focus(); }
+    });
+    box.addEventListener("focusout", (e) => { if (!box.contains(e.relatedTarget)) set(false); });
+  }
+
   /* Utilitários compartilhados com os scripts de página */
-  window.GIB = { $, $$, postJSON, setStatus, store, reduceMotion };
+  window.GIB = {
+    $, $$, postJSON, setStatus, store, reduceMotion, fmtNum, fmtIndicator, fmtChange,
+    // Chama fn com os indicadores assim que existirem e a cada atualização.
+    onIndicators(fn) {
+      if (ind.data) fn(ind.data);
+      document.addEventListener("gib:indicadores", (e) => fn(e.detail));
+    },
+  };
 
   document.addEventListener("DOMContentLoaded", () => {
     initHeader();
     initMenu();
+    initTools();
+    initTicker();
     initReveal();
     initParallax();
     initSpotlight();

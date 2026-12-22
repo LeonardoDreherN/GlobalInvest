@@ -28,6 +28,7 @@ RewriteRule ^api/eco-lots/?$ api/eco-lots.php [L,QSA]
 RewriteRule ^api/newsletter/?$ api/newsletter.php [L,QSA]
 RewriteRule ^api/cookie-consent/?$ api/cookie-consent.php [L,QSA]
 RewriteRule ^api/health/?$ api/health.php [L,QSA]
+RewriteRule ^api/indicadores/?$ api/indicadores.php [L,QSA]
 RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
 
 # URLs antigas .html -> URL limpa (o conteúdo agora vem do banco).

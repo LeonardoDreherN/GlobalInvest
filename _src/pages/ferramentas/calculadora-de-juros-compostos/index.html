@@ -1,0 +1,96 @@
+<!--{
+  "title": "Calculadora de juros compostos com aportes mensais",
+  "description": "Simule quanto seu dinheiro rende com juros compostos: valor inicial, aportes mensais, taxa ao mês ou ao ano e evolução ano a ano. Use a Selic atual com um clique.",
+  "path": "/ferramentas/calculadora-de-juros-compostos/index.html",
+  "nav": "",
+  "tool": "Calculadora de juros compostos",
+  "category": "FinanceApplication",
+  "scripts": ["/assets/js/ferramentas.js"]
+}-->
+<section class="page-hero tool-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs fade-up" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/ferramentas/">Ferramentas</a><span aria-hidden="true">/</span><span>Juros compostos</span></nav>
+      <p class="eyebrow fade-up" style="--d:.1s">Simulador de investimento</p>
+      <h1 class="display d-lg">
+        <span class="line-mask"><span>Calculadora de</span></span>
+        <span class="line-mask"><span><em>juros compostos.</em></span></span>
+      </h1>
+    </div>
+    <p class="lede fade-up" style="--d:.4s">Veja quanto um valor inicial e aportes mensais viram com o tempo, e quanto disso são juros. A simulação muda enquanto você digita.</p>
+  </div>
+</section>
+
+<section class="band tool-band">
+  <div class="wrap">
+    <div class="tool-card tool-overlap" data-tool="juros">
+      <h2>Simular rendimento</h2>
+      <div class="tool-row">
+        <div class="field"><label for="j-p">Valor inicial (R$)</label><input id="j-p" name="initial" inputmode="decimal" autocomplete="off" value="10.000"></div>
+        <div class="field"><label for="j-pmt">Aporte mensal (R$)</label><input id="j-pmt" name="monthly" inputmode="decimal" autocomplete="off" value="500"></div>
+      </div>
+      <div class="tool-row">
+        <div class="field"><label for="j-r">Taxa de juros (%)</label><div class="in-group"><input id="j-r" name="rate" inputmode="decimal" autocomplete="off" value="10"><select name="rate_unit" aria-label="Período da taxa"><option value="ano" selected>ao ano</option><option value="mes">ao mês</option></select></div></div>
+        <div class="field"><label for="j-n">Período</label><div class="in-group"><input id="j-n" name="period" inputmode="decimal" autocomplete="off" value="10"><select name="period_unit" aria-label="Unidade do período"><option value="anos" selected>anos</option><option value="meses">meses</option></select></div></div>
+      </div>
+      <div class="quick"><button type="button" data-selic hidden></button></div>
+      <div class="tool-result" aria-live="polite" data-res>
+        <div class="result-grid">
+          <div class="is-key"><span>Valor final</span><strong data-final>—</strong></div>
+          <div><span>Total investido</span><strong data-invested>—</strong></div>
+          <div><span>Juros ganhos</span><strong data-interest>—</strong></div>
+        </div>
+      </div>
+      <p class="tool-note">Valores brutos, antes de imposto de renda e taxas. Aportes considerados no fim de cada mês.</p>
+      <h3 class="tool-sub" style="margin-top:28px" data-table-head>Evolução ano a ano</h3>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Período</th><th class="num">Investido</th><th class="num">Juros acumulados</th><th class="num">Saldo</th></tr></thead><tbody data-table></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band is-paper-2">
+  <div class="wrap tool-content">
+    <div class="prose">
+      <h2>O que são juros compostos</h2>
+      <p>Nos juros compostos, os juros de cada mês passam a render juros nos meses seguintes. É o famoso "juros sobre juros". No começo a diferença parece pequena, mas com o tempo ela domina o resultado: em prazos longos, a maior parte do saldo final vem dos juros, não do que foi depositado.</p>
+      <p class="formula">M = C × (1 + i)<sup>n</sup> + A × [(1 + i)<sup>n</sup> − 1] ÷ i</p>
+      <p>Onde <strong>M</strong> é o montante final, <strong>C</strong> o capital inicial, <strong>A</strong> o aporte mensal, <strong>i</strong> a taxa mensal e <strong>n</strong> o número de meses.</p>
+      <h2>Taxa ao ano ou ao mês</h2>
+      <p>Taxas anuais não se dividem por 12. A conversão correta é <strong>(1 + taxa anual)<sup>1/12</sup> − 1</strong>. Por isso 12% ao ano equivalem a cerca de 0,949% ao mês, e não a 1%. A calculadora faz essa conversão sozinha quando você escolhe "ao ano".</p>
+      <h2>Três coisas que a simulação não mostra</h2>
+      <ul>
+        <li><strong>Imposto de renda:</strong> em renda fixa, de 22,5% a 15% sobre o rendimento, conforme o prazo. LCI, LCA e poupança são isentas para pessoa física.</li>
+        <li><strong>Inflação:</strong> o poder de compra do saldo final é menor que o número nominal. Compare a taxa com o <a href="/ferramentas/indicadores/#juros">IPCA</a>.</li>
+        <li><strong>Taxa constante:</strong> na vida real, os juros mudam com a Selic. Trate o resultado como uma estimativa.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <h2>Exemplo prático</h2>
+      <p>Quem começa com R$ 10.000 e aporta R$ 500 por mês, a 10% ao ano, chega a cerca de <strong>R$ 125 mil em 10 anos</strong>. Desse total, R$ 70 mil saíram do bolso; o restante são juros.</p>
+      <p>O fator que mais pesa é o <strong>tempo</strong>. Começar cinco anos antes costuma valer mais que aumentar o aporte depois.</p>
+      <p class="disclaimer">Simulação educativa. Não é recomendação de investimento. A Global Invest Brasil não faz gestão de recursos de terceiros nem recomendação de valores mobiliários.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2 class="h2">Dúvidas sobre <em>juros.</em></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Qual a diferença entre juros simples e compostos? {{icon:plus}}</summary><p>Nos juros simples, a taxa incide sempre sobre o valor inicial. Nos compostos, incide sobre o saldo acumulado, incluindo os juros anteriores. Investimentos e dívidas usam, quase sempre, juros compostos.</p></details>
+      <details><summary>Quanto rende R$ 1.000 por mês em 10 anos? {{icon:plus}}</summary><p>A 10% ao ano, aportes de R$ 1.000 por mês somam cerca de R$ 200 mil em 10 anos, dos quais R$ 120 mil foram depositados. Ajuste a taxa na calculadora para ver outros cenários.</p></details>
+      <details><summary>Que taxa devo usar na simulação? {{icon:plus}}</summary><p>Use a taxa esperada do investimento. Como referência, aplicações conservadoras de renda fixa costumam acompanhar a Selic ou o CDI; o botão "Usar a Selic atual" preenche a taxa básica de juros vigente.</p></details>
+      <details><summary>Os juros compostos também valem para dívidas? {{icon:plus}}</summary><p>Sim, e é por isso que cartão de crédito e cheque especial crescem tão rápido. Troque o valor inicial pelo saldo devedor e a taxa pela do contrato para ver o efeito.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band-sm is-paper-2">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:24px">Outras ferramentas</p>
+    {{tools:calculadora-de-juros-compostos}}
+  </div>
+</section>

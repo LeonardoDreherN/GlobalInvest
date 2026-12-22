@@ -1,0 +1,101 @@
+<!--{
+  "title": "Conversor de moedas: dólar, euro e real hoje",
+  "description": "Converta dólar, euro, libra, peso argentino, iene e outras moedas para reais com a cotação comercial do dia, atualizada ao longo do pregão.",
+  "path": "/ferramentas/conversor-de-moedas/index.html",
+  "nav": "",
+  "tool": "Conversor de moedas",
+  "category": "FinanceApplication",
+  "scripts": ["/assets/js/ferramentas.js"]
+}-->
+<section class="page-hero tool-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs fade-up" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/ferramentas/">Ferramentas</a><span aria-hidden="true">/</span><span>Conversor de moedas</span></nav>
+      <p class="eyebrow fade-up" style="--d:.1s">Câmbio do dia</p>
+      <h1 class="display d-lg">
+        <span class="line-mask"><span>Conversor de moedas:</span></span>
+        <span class="line-mask"><span><em>dólar, euro e real.</em></span></span>
+      </h1>
+    </div>
+    <p class="lede fade-up" style="--d:.4s">Escolha as moedas, digite o valor e veja a conversão pela cotação comercial do momento. Útil para importar, viajar, precificar ou comparar fornecedores.</p>
+  </div>
+</section>
+
+<section class="band tool-band">
+  <div class="wrap">
+    <div class="tool-card tool-overlap" data-tool="moedas">
+      <h2>Converter moedas</h2>
+      <div class="tool-row">
+        <div class="field"><label for="fx-amount">Valor</label><input id="fx-amount" name="amount" inputmode="decimal" autocomplete="off" value="100"></div>
+      </div>
+      <div class="tool-row has-swap">
+        <div class="field"><label for="fx-from">De</label><select id="fx-from" name="from">
+          <option value="USD" selected>Dólar americano (USD)</option><option value="EUR">Euro (EUR)</option><option value="BRL">Real brasileiro (BRL)</option><option value="GBP">Libra esterlina (GBP)</option><option value="ARS">Peso argentino (ARS)</option><option value="CNY">Yuan chinês (CNY)</option><option value="JPY">Iene japonês (JPY)</option><option value="CHF">Franco suíço (CHF)</option><option value="CAD">Dólar canadense (CAD)</option><option value="AUD">Dólar australiano (AUD)</option><option value="BTC">Bitcoin (BTC)</option>
+        </select></div>
+        <button class="swap-btn" type="button" data-swap aria-label="Inverter moedas">{{icon:swap}}</button>
+        <div class="field"><label for="fx-to">Para</label><select id="fx-to" name="to">
+          <option value="BRL" selected>Real brasileiro (BRL)</option><option value="USD">Dólar americano (USD)</option><option value="EUR">Euro (EUR)</option><option value="GBP">Libra esterlina (GBP)</option><option value="ARS">Peso argentino (ARS)</option><option value="CNY">Yuan chinês (CNY)</option><option value="JPY">Iene japonês (JPY)</option><option value="CHF">Franco suíço (CHF)</option><option value="CAD">Dólar canadense (CAD)</option><option value="AUD">Dólar australiano (AUD)</option><option value="BTC">Bitcoin (BTC)</option>
+        </select></div>
+      </div>
+      <div class="quick" aria-label="Valores comuns"><button type="button" data-amount="1">1</button><button type="button" data-amount="50">50</button><button type="button" data-amount="100">100</button><button type="button" data-amount="500">500</button><button type="button" data-amount="1000">1.000</button><button type="button" data-amount="5000">5.000</button></div>
+      <div class="tool-result" aria-live="polite"><span class="big" data-out>Carregando cotações…</span><p data-note></p></div>
+      <p class="tool-note">Cotação comercial, a referência do mercado. Bancos, cartões e casas de câmbio cobram spread e, em compras no exterior, IOF; o valor final pago é maior.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band is-paper-2">
+  <div class="wrap tool-content">
+    <div class="prose">
+      <h2>Como o conversor calcula</h2>
+      <p>Todas as moedas são convertidas pela cotação em reais. Para ir de euro para dólar, por exemplo, o valor em euros é multiplicado pela cotação do euro e dividido pela do dólar:</p>
+      <p class="formula">valor convertido = valor × cotação da moeda de origem ÷ cotação da moeda de destino</p>
+      <p>As cotações são atualizadas ao longo do dia e a variação mostra quanto cada moeda subiu ou caiu desde o fechamento anterior.</p>
+      <h2>Dólar comercial, turismo e cartão</h2>
+      <ul>
+        <li><strong>Comercial:</strong> usado entre empresas, em importação e exportação. É o que aparece aqui e nos noticiários.</li>
+        <li><strong>Turismo:</strong> preço de compra de papel-moeda em casas de câmbio. Costuma ficar de 3% a 6% acima do comercial.</li>
+        <li><strong>Cartão no exterior:</strong> a fatura usa a taxa do emissor do cartão mais o IOF da operação.</li>
+      </ul>
+      <p>Para quem importa, a cotação do dia muda o custo da mercadoria e o preço de venda. Se você está estruturando uma operação, veja como trabalhamos com <a href="/logistica.html">logística e importação</a>.</p>
+    </div>
+    <div>
+      <h3 class="tool-sub">Cotações de hoje em reais</h3>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Moeda</th><th class="num">Em reais</th><th class="num">Variação</th></tr></thead><tbody>
+        <tr data-fx="USD"><td>Dólar americano</td><td class="num" data-val>—</td><td class="num" data-chg>—</td></tr>
+        <tr data-fx="EUR"><td>Euro</td><td class="num" data-val>—</td><td class="num" data-chg>—</td></tr>
+        <tr data-fx="GBP"><td>Libra esterlina</td><td class="num" data-val>—</td><td class="num" data-chg>—</td></tr>
+        <tr data-fx="CHF"><td>Franco suíço</td><td class="num" data-val>—</td><td class="num" data-chg>—</td></tr>
+        <tr data-fx="CAD"><td>Dólar canadense</td><td class="num" data-val>—</td><td class="num" data-chg>—</td></tr>
+        <tr data-fx="AUD"><td>Dólar australiano</td><td class="num" data-val>—</td><td class="num" data-chg>—</td></tr>
+        <tr data-fx="CNY"><td>Yuan chinês</td><td class="num" data-val>—</td><td class="num" data-chg>—</td></tr>
+        <tr data-fx="JPY"><td>Iene japonês</td><td class="num" data-val>—</td><td class="num" data-chg>—</td></tr>
+        <tr data-fx="ARS"><td>Peso argentino</td><td class="num" data-val>—</td><td class="num" data-chg>—</td></tr>
+        <tr data-fx="BTC"><td>Bitcoin</td><td class="num" data-val>—</td><td class="num" data-chg>—</td></tr>
+      </tbody></table></div>
+      <p class="ind-updated">Fonte: AwesomeAPI. Veja também os <a href="/ferramentas/indicadores/" style="color:var(--orange-deep)">indicadores do mercado</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2 class="h2">Dúvidas sobre <em>câmbio.</em></h2>
+    </div>
+    <div class="faq">
+      <details><summary>A cotação é em tempo real? {{icon:plus}}</summary><p>Ela é atualizada várias vezes ao longo do dia, com alguns minutos de atraso em relação ao mercado. Serve como referência, não para fechar operações de câmbio.</p></details>
+      <details><summary>Por que o banco cobra mais caro que esse valor? {{icon:plus}}</summary><p>Bancos e corretoras somam um spread à cotação comercial, e algumas operações pagam IOF. Por isso o valor efetivo de compra é maior e o de venda, menor.</p></details>
+      <details><summary>Qual a diferença entre compra e venda? {{icon:plus}}</summary><p>A cotação de compra é o preço pelo qual o mercado compra a moeda de você; a de venda, o preço pelo qual vende. O conversor usa a cotação de compra, que é a referência mais comum.</p></details>
+      <details><summary>Dá para converter entre duas moedas estrangeiras? {{icon:plus}}</summary><p>Sim. Escolha, por exemplo, euro em "De" e dólar em "Para". O cálculo passa pela cotação de cada uma em reais.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band-sm is-paper-2">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:24px">Outras ferramentas</p>
+    {{tools:conversor-de-moedas}}
+  </div>
+</section>

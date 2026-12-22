@@ -1,0 +1,103 @@
+<!--{
+  "title": "Calculadora de porcentagem: desconto, aumento e variação",
+  "description": "Calcule quanto é X% de um valor, que porcentagem um número representa, aplique descontos e aumentos e descubra a variação percentual entre dois valores.",
+  "path": "/ferramentas/calculadora-de-porcentagem/index.html",
+  "nav": "",
+  "tool": "Calculadora de porcentagem",
+  "scripts": ["/assets/js/ferramentas.js"]
+}-->
+<section class="page-hero tool-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs fade-up" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/ferramentas/">Ferramentas</a><span aria-hidden="true">/</span><span>Porcentagem</span></nav>
+      <p class="eyebrow fade-up" style="--d:.1s">Cálculo rápido</p>
+      <h1 class="display d-lg">
+        <span class="line-mask"><span>Calculadora de</span></span>
+        <span class="line-mask"><span><em>porcentagem.</em></span></span>
+      </h1>
+    </div>
+    <p class="lede fade-up" style="--d:.4s">Quatro contas de porcentagem que aparecem todo dia: em preços, descontos, reajustes, margens e resultados. Preencha a que você precisa.</p>
+  </div>
+</section>
+
+<section class="band tool-band">
+  <div class="wrap">
+    <div class="tool-overlap" data-tool="porcentagem">
+      <div class="tool-card" data-pct="de">
+        <h2>Quanto é X% de um valor?</h2>
+        <div class="tool-row">
+          <div class="field"><label for="p1a">Porcentagem (%)</label><input id="p1a" name="a" inputmode="decimal" autocomplete="off" value="15"></div>
+          <div class="field"><label for="p1b">Valor</label><input id="p1b" name="b" inputmode="decimal" autocomplete="off" value="200"></div>
+        </div>
+        <div class="tool-result" aria-live="polite"><span class="big" data-out></span></div>
+      </div>
+      <div class="tool-card" data-pct="ajuste">
+        <h2>Aplicar desconto ou aumento</h2>
+        <div class="tool-row">
+          <div class="field"><label for="p3b">Valor original</label><input id="p3b" name="b" inputmode="decimal" autocomplete="off" value="250"></div>
+          <div class="field"><label for="p3op">Operação</label><select id="p3op" name="op"><option value="menos">Desconto (−)</option><option value="mais">Aumento (+)</option></select></div>
+          <div class="field"><label for="p3a">Porcentagem (%)</label><input id="p3a" name="a" inputmode="decimal" autocomplete="off" value="20"></div>
+        </div>
+        <div class="tool-result" aria-live="polite"><span class="big" data-out></span></div>
+      </div>
+      <div class="tool-card" data-pct="quanto">
+        <h2>Um número é quantos % de outro?</h2>
+        <div class="tool-row">
+          <div class="field"><label for="p2a">Parte</label><input id="p2a" name="a" inputmode="decimal" autocomplete="off" value="30"></div>
+          <div class="field"><label for="p2b">Total</label><input id="p2b" name="b" inputmode="decimal" autocomplete="off" value="120"></div>
+        </div>
+        <div class="tool-result" aria-live="polite"><span class="big" data-out></span></div>
+      </div>
+      <div class="tool-card" data-pct="variacao">
+        <h2>Variação percentual entre dois valores</h2>
+        <div class="tool-row">
+          <div class="field"><label for="p4a">Valor inicial</label><input id="p4a" name="a" inputmode="decimal" autocomplete="off" value="80"></div>
+          <div class="field"><label for="p4b">Valor final</label><input id="p4b" name="b" inputmode="decimal" autocomplete="off" value="100"></div>
+        </div>
+        <div class="tool-result" aria-live="polite"><span class="big" data-out></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band is-paper-2">
+  <div class="wrap tool-content">
+    <div class="prose">
+      <h2>Como calcular porcentagem</h2>
+      <p>Porcentagem é uma fração de 100: 15% é o mesmo que 15/100, ou 0,15. Com isso, as quatro contas da calculadora ficam assim:</p>
+      <p class="formula">X% de V = V × X ÷ 100<br>parte é (parte ÷ total × 100)% do total<br>V com aumento de X% = V × (1 + X ÷ 100)<br>variação = (final − inicial) ÷ inicial × 100</p>
+      <p>Exemplo: 15% de R$ 200 = 200 × 0,15 = <strong>R$ 30</strong>. Um produto de R$ 250 com 20% de desconto sai por 250 × 0,8 = <strong>R$ 200</strong>.</p>
+    </div>
+    <div class="prose">
+      <h2>Armadilhas comuns</h2>
+      <ul>
+        <li><strong>Subir e descer não se anulam.</strong> Um preço que cai 50% precisa subir 100% para voltar ao valor original.</li>
+        <li><strong>Descontos em sequência não se somam.</strong> 10% e depois mais 10% dão 19% de desconto, não 20%.</li>
+        <li><strong>Margem não é markup.</strong> Comprar a R$ 100 e vender a R$ 150 é 50% de markup sobre o custo, mas 33,3% de margem sobre o preço de venda.</li>
+        <li><strong>Pontos percentuais não são porcentagem.</strong> Se a Selic vai de 10% para 12%, ela subiu 2 pontos percentuais, o que é uma alta de 20%.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2 class="h2">Dúvidas sobre <em>porcentagem.</em></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Como calcular 10% de um valor de cabeça? {{icon:plus}}</summary><p>Mova a vírgula uma casa para a esquerda: 10% de 350 é 35. Para 5%, divida esse resultado por 2; para 20%, multiplique por 2.</p></details>
+      <details><summary>Como descobrir o preço original antes de um desconto? {{icon:plus}}</summary><p>Divida o preço com desconto por (1 − desconto). Se um item custa R$ 80 depois de 20% de desconto, o preço original era 80 ÷ 0,8 = R$ 100.</p></details>
+      <details><summary>Como calcular o reajuste de um aluguel ou salário? {{icon:plus}}</summary><p>Use "Aplicar desconto ou aumento" com a operação Aumento e o índice do reajuste. Um aluguel de R$ 2.000 com reajuste de 4,5% passa a R$ 2.090.</p></details>
+      <details><summary>Como saber quanto um investimento rendeu em porcentagem? {{icon:plus}}</summary><p>Use a variação percentual: valor inicial aplicado e valor atual. Para projetar rendimentos futuros com aportes, use a <a href="/ferramentas/calculadora-de-juros-compostos/">calculadora de juros compostos</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band-sm is-paper-2">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:24px">Outras ferramentas</p>
+    {{tools:calculadora-de-porcentagem}}
+  </div>
+</section>

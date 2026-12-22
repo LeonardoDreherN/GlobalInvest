@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(SRC, "..");
 const BASE_URL = "https://globalinvestbrasil.com";
-const ASSET_VERSION = "2026-12-16";
+const ASSET_VERSION = "2026-12-22";
 
 const SITE = {
   email: "contato@globalinvestbrasil.com",
@@ -51,7 +51,68 @@ const ICON_PATHS = {
   menu: '<path d="M4 8h16M4 16h16"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
+  bars: '<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',
+  ruler: '<path d="M3 15.5 15.5 3 21 8.5 8.5 21 3 15.5Z"/><path d="m7 11.5 2 2M10 8.5l1.5 1.5M13 5.5l2 2M6 14.5l1 1"/>',
+  percent: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h3.5"/>',
+  swap: '<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+  coins: '<circle cx="9" cy="9" r="6"/><path d="M15.4 9.3a6 6 0 1 1-6.1 6.1"/><path d="M9 6.5v5M7.5 8h2.3a1 1 0 0 1 0 2H8.2"/>',
 };
+
+/*
+ * Indicadores e ferramentas: alimenta o menu do canto superior direito, a página /ferramentas/
+ * e os links "outras ferramentas". Para criar uma ferramenta nova: acrescente aqui e crie a página
+ * em _src/pages/ferramentas/<slug>/index.html.
+ */
+const TOOLS_INDICATORS = [
+  { label: "Dólar e euro hoje", note: "Cotação comercial em reais", href: "/ferramentas/indicadores/#moedas", icon: "coins" },
+  { label: "Bolsas de valores", note: "Ibovespa, Dow Jones, S&P 500, Nasdaq", href: "/ferramentas/indicadores/#bolsas", icon: "trend" },
+  { label: "Juros e inflação", note: "Selic e IPCA acumulado", href: "/ferramentas/indicadores/#juros", icon: "bars" },
+];
+const TOOLS = [
+  { slug: "conversor-de-moedas", label: "Conversor de moedas", note: "Dólar, euro, libra e mais em reais", icon: "swap" },
+  { slug: "polegadas-para-centimetros", label: "Polegadas para centímetros", note: "Telas, roupas, peças e ferramentas", icon: "ruler" },
+  { slug: "conversor-de-medidas", label: "Conversor de medidas", note: "Comprimento, peso, volume, temperatura", icon: "sliders" },
+  { slug: "calculadora-de-juros-compostos", label: "Calculadora de juros compostos", note: "Quanto o dinheiro rende com aportes", icon: "calc" },
+  { slug: "calculadora-de-porcentagem", label: "Calculadora de porcentagem", note: "Descontos, aumentos e variação", icon: "percent" },
+].map((t) => ({ ...t, href: `/ferramentas/${t.slug}/` }));
+
+// Faixa de indicadores: o JS (site.js) preenche os valores a partir de /api/indicadores.
+const TICKER = [
+  ["USD", "Dólar"], ["EUR", "Euro"], ["IBOV", "Ibovespa"], ["DJI", "Dow Jones"],
+  ["SPX", "S&amp;P 500"], ["IXIC", "Nasdaq"], ["BTC", "Bitcoin"], ["SELIC", "Selic"],
+];
+
+function toolLinks(list) {
+  return list.map((t) => `<li><a href="${t.href}">${icon(t.icon)}<span><strong>${t.label}</strong><small>${t.note}</small></span></a></li>`).join("");
+}
+
+function topbar() {
+  const items = TICKER.map(([id, label]) =>
+    `<li><a href="/ferramentas/indicadores/" data-ind="${id}"><span class="t-label">${label}</span><span class="t-val">—</span><span class="t-chg"></span></a></li>`).join("");
+  return `<div class="topbar">
+    <div class="wrap topbar-row">
+      <div class="ticker" data-ticker><p class="sr">Indicadores do mercado</p><div class="ticker-move"><ul class="ticker-track">${items}</ul></div></div>
+      <div class="tools" data-tools>
+        <button class="tools-toggle" type="button" aria-expanded="false" aria-controls="tools-panel">${icon("bars")}<span class="tools-long">Indicadores e ferramentas</span><span class="tools-short">Ferramentas</span>${icon("chevron", "icon t-chev")}</button>
+        <div class="tools-panel" id="tools-panel">
+          <p class="tools-head">Indicadores</p>
+          <ul>${toolLinks(TOOLS_INDICATORS)}</ul>
+          <p class="tools-head">Calculadoras e conversores</p>
+          <ul>${toolLinks(TOOLS)}</ul>
+          <a class="tools-all" href="/ferramentas/">Ver todas as ferramentas ${icon("arrow")}</a>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Cartões de ferramentas (página /ferramentas/ e "outras ferramentas" no fim de cada uma).
+function toolCards(exceptSlug = "") {
+  const all = [{ slug: "indicadores", label: "Indicadores do mercado", note: "Dólar, euro, bolsas, Selic e IPCA em um só lugar", icon: "trend", href: "/ferramentas/indicadores/" }, ...TOOLS];
+  return `<ul class="tool-cards">${all.filter((t) => t.slug !== exceptSlug).map((t) =>
+    `<li><a href="${t.href}"><span class="tc-icon">${icon(t.icon)}</span><span class="tc-text"><strong>${t.label}</strong><small>${t.note}</small></span>${icon("arrow")}</a></li>`).join("")}</ul>`;
+}
 
 const icon = (name, cls = "icon") =>
   `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] ?? ""}</svg>`;
@@ -90,6 +151,7 @@ function header(active) {
     return `<li class="has-sub"><a class="nav-link" href="${item.href}"${cur}>${item.label}</a><button class="sub-toggle" type="button" aria-expanded="false" aria-label="Abrir ${item.label}">${icon("chevron")}</button><ul class="subnav">${sub}</ul></li>`;
   }).join("");
   return `<header class="site-header" data-header>
+  ${topbar()}
   <div class="wrap header-row">
     ${BRAND()}
     <nav class="main-nav" id="menu" aria-label="Navegação principal" data-menu>
@@ -116,7 +178,7 @@ function footer() {
     </div>
     <nav class="footer-col" aria-label="Navegação do rodapé">
       <h2>Navegação</h2>
-      <ul><li><a href="/">Início</a></li><li><a href="/solucoes.html">Soluções</a></li><li><a href="/quem-somos.html">Quem somos</a></li><li><a href="/conteudos.html">Conteúdos</a></li><li><a href="/livros-e-ebooks.html">Livros e e-books</a></li><li><a href="/ebook-gratuito/">E-book gratuito</a></li><li><a href="/contato.html">Contato</a></li></ul>
+      <ul><li><a href="/">Início</a></li><li><a href="/solucoes.html">Soluções</a></li><li><a href="/quem-somos.html">Quem somos</a></li><li><a href="/conteudos.html">Conteúdos</a></li><li><a href="/livros-e-ebooks.html">Livros e e-books</a></li><li><a href="/ebook-gratuito/">E-book gratuito</a></li><li><a href="/ferramentas/">Indicadores e ferramentas</a></li><li><a href="/contato.html">Contato</a></li></ul>
     </nav>
     <nav class="footer-col" aria-label="Soluções">
       <h2>Soluções</h2>
@@ -211,8 +273,39 @@ function render(src) {
   let body = src.slice(match[0].length);
   body = body.replace(/\{\{include:([\w./-]+)\}\}/g, (_, file) => readFileSync(join(SRC, file), "utf8"));
   body = body.replace(/\{\{icon:([\w-]+)\}\}/g, (_, name) => icon(name));
+  body = body.replace(/\{\{tools(?::([\w-]+))?\}\}/g, (_, except) => toolCards(except));
   body = body.replace(/\{\{email\}\}/g, SITE.email);
+  if (meta.tool) meta.jsonld = toolJsonLd(meta, body);
   return layout(meta, body);
+}
+
+// Páginas de ferramenta ("tool": "Nome" nos metadados): trilha, aplicativo gratuito e,
+// se houver, as perguntas frequentes da própria página, lidas do bloco .faq.
+function toolJsonLd(meta, body) {
+  const url = BASE_URL + meta.path.replace(/(^|\/)index\.html$/, "$1");
+  const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const graph = [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: BASE_URL + "/" },
+        { "@type": "ListItem", position: 2, name: "Indicadores e ferramentas", item: BASE_URL + "/ferramentas/" },
+        ...(meta.path === "/ferramentas/index.html" ? [] : [{ "@type": "ListItem", position: 3, name: meta.tool, item: url }]),
+      ],
+    },
+  ];
+  if (meta.path !== "/ferramentas/index.html") {
+    graph.push({
+      "@type": "WebApplication", name: meta.tool, url, description: meta.description, inLanguage: "pt-BR",
+      applicationCategory: meta.category || "UtilitiesApplication", operatingSystem: "Qualquer navegador",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+      publisher: { "@type": "Organization", name: "Global Invest Brasil", url: BASE_URL + "/" },
+    });
+  }
+  const faq = [...body.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)]
+    .map(([, q, a]) => ({ "@type": "Question", name: strip(q), acceptedAnswer: { "@type": "Answer", text: strip(a) } }));
+  if (faq.length) graph.push({ "@type": "FAQPage", mainEntity: faq });
+  return { "@context": "https://schema.org", "@graph": graph };
 }
 
 const PAGES = join(SRC, "pages");

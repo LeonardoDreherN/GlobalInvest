@@ -1,0 +1,111 @@
+<!--{
+  "title": "Conversor de medidas: comprimento, peso, volume e temperatura",
+  "description": "Converta metros em pés, quilos em libras, litros em galões, hectares em alqueires, Celsius em Fahrenheit e muito mais. Grátis e direto no navegador.",
+  "path": "/ferramentas/conversor-de-medidas/index.html",
+  "nav": "",
+  "tool": "Conversor de medidas",
+  "scripts": ["/assets/js/ferramentas.js"]
+}-->
+<section class="page-hero tool-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs fade-up" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/ferramentas/">Ferramentas</a><span aria-hidden="true">/</span><span>Conversor de medidas</span></nav>
+      <p class="eyebrow fade-up" style="--d:.1s">Conversor de unidades</p>
+      <h1 class="display d-lg">
+        <span class="line-mask"><span>Conversor</span></span>
+        <span class="line-mask"><span><em>de medidas.</em></span></span>
+      </h1>
+    </div>
+    <p class="lede fade-up" style="--d:.4s">Comprimento, peso, volume, área, velocidade e temperatura, do sistema métrico para o americano e de volta. Inclui arroba e alqueire, comuns no campo brasileiro.</p>
+  </div>
+</section>
+
+<section class="band tool-band">
+  <div class="wrap">
+    <div class="tool-card tool-overlap" data-tool="medidas">
+      <div class="chips tool-tabs" role="group" aria-label="Tipo de medida">
+        <button class="tool-tab" type="button" data-cat="comprimento" aria-pressed="true">Comprimento</button>
+        <button class="tool-tab" type="button" data-cat="massa" aria-pressed="false">Peso</button>
+        <button class="tool-tab" type="button" data-cat="volume" aria-pressed="false">Volume</button>
+        <button class="tool-tab" type="button" data-cat="area" aria-pressed="false">Área</button>
+        <button class="tool-tab" type="button" data-cat="velocidade" aria-pressed="false">Velocidade</button>
+        <button class="tool-tab" type="button" data-cat="temperatura" aria-pressed="false">Temperatura</button>
+      </div>
+      <div class="tool-row">
+        <div class="field"><label for="m-value">Valor</label><input id="m-value" name="value" inputmode="decimal" autocomplete="off" value="1"></div>
+      </div>
+      <div class="tool-row has-swap">
+        <div class="field"><label for="m-from">De</label><select id="m-from" name="from"></select></div>
+        <button class="swap-btn" type="button" data-swap aria-label="Inverter unidades">{{icon:swap}}</button>
+        <div class="field"><label for="m-to">Para</label><select id="m-to" name="to"></select></div>
+      </div>
+      <div class="tool-result" aria-live="polite"><span class="big" data-out></span></div>
+      <h3 class="tool-sub" style="margin-top:28px">O mesmo valor em todas as unidades</h3>
+      <div class="table-scroll"><table class="data-table"><tbody data-all></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band is-paper-2">
+  <div class="wrap tool-content">
+    <div class="prose">
+      <h2>Equivalências que mais aparecem</h2>
+      <ul>
+        <li><strong>1 pé</strong> = 30,48 cm · <strong>1 jarda</strong> = 91,44 cm · <strong>1 milha</strong> = 1,609 km</li>
+        <li><strong>1 libra (lb)</strong> = 453,6 g · <strong>1 onça (oz)</strong> = 28,35 g · <strong>1 arroba</strong> = 15 kg</li>
+        <li><strong>1 galão americano</strong> = 3,785 litros · <strong>1 barril de petróleo</strong> = 159 litros</li>
+        <li><strong>1 hectare</strong> = 10.000 m² · <strong>1 alqueire paulista</strong> = 2,42 ha · <strong>1 alqueire mineiro</strong> = 4,84 ha</li>
+        <li><strong>1 nó</strong> = 1,852 km/h · <strong>100 km/h</strong> ≈ 62 mph</li>
+      </ul>
+      <h2>Celsius, Fahrenheit e Kelvin</h2>
+      <p>Temperatura não se converte por multiplicação simples, porque as escalas começam em pontos diferentes:</p>
+      <p class="formula">°F = °C × 9/5 + 32<br>°C = (°F − 32) × 5/9<br>K = °C + 273,15</p>
+      <p>Assim, 25 °C equivalem a 77 °F, e uma receita americana que pede o forno a 350 °F pede, na prática, cerca de 177 °C.</p>
+      <h2>Alqueire: atenção à região</h2>
+      <p>O alqueire não é uma medida padronizada. O <strong>paulista</strong> (24.200 m²) é o mais usado no Sul e Sudeste; o <strong>mineiro</strong> ou goiano tem o dobro (48.400 m²). Em contratos de compra de terra, confirme sempre qual alqueire está sendo usado ou trabalhe em hectares.</p>
+    </div>
+    <div>
+      <h3 class="tool-sub">Temperaturas de referência</h3>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Celsius</th><th class="num">Fahrenheit</th><th>Referência</th></tr></thead><tbody>
+        <tr><td>−18 °C</td><td class="num">0 °F</td><td>Freezer</td></tr>
+        <tr><td>0 °C</td><td class="num">32 °F</td><td>Água congela</td></tr>
+        <tr><td>20 °C</td><td class="num">68 °F</td><td>Temperatura ambiente</td></tr>
+        <tr><td>37 °C</td><td class="num">98,6 °F</td><td>Corpo humano</td></tr>
+        <tr><td>100 °C</td><td class="num">212 °F</td><td>Água ferve</td></tr>
+        <tr><td>180 °C</td><td class="num">356 °F</td><td>Forno médio</td></tr>
+      </tbody></table></div>
+      <h3 class="tool-sub" style="margin-top:32px">Peso em libras</h3>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Libras</th><th class="num">Quilos</th></tr></thead><tbody>
+        <tr><td>1 lb</td><td class="num">0,454 kg</td></tr>
+        <tr><td>5 lb</td><td class="num">2,268 kg</td></tr>
+        <tr><td>10 lb</td><td class="num">4,536 kg</td></tr>
+        <tr><td>50 lb</td><td class="num">22,68 kg</td></tr>
+        <tr><td>100 lb</td><td class="num">45,36 kg</td></tr>
+        <tr><td>150 lb</td><td class="num">68,04 kg</td></tr>
+        <tr><td>200 lb</td><td class="num">90,72 kg</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2 class="h2">Dúvidas sobre <em>unidades.</em></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Quantos quilos tem uma libra? {{icon:plus}}</summary><p>Uma libra (lb) tem 0,45359237 kg, cerca de 454 gramas. Para converter quilos em libras, multiplique por 2,2046.</p></details>
+      <details><summary>Quantos litros tem um galão? {{icon:plus}}</summary><p>O galão americano tem 3,785 litros. O galão imperial, usado no Reino Unido, tem 4,546 litros. Nos produtos vendidos no Brasil, "galão" costuma indicar só o tipo de embalagem, com o volume em litros no rótulo.</p></details>
+      <details><summary>Quantos metros quadrados tem um hectare? {{icon:plus}}</summary><p>10.000 m², o equivalente a um quadrado de 100 m por 100 m, quase um campo e meio de futebol oficial.</p></details>
+      <details><summary>O conversor funciona com vírgula? {{icon:plus}}</summary><p>Sim. Pode digitar 1,5 ou 1.5; os dois são entendidos como um e meio. Valores com milhar, como 1.250,75, também funcionam.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band-sm is-paper-2">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:24px">Outras ferramentas</p>
+    {{tools:conversor-de-medidas}}
+  </div>
+</section>

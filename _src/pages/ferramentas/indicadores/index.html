@@ -1,0 +1,106 @@
+<!--{
+  "title": "Indicadores do mercado hoje: dólar, euro, Ibovespa e Dow Jones",
+  "description": "Cotação do dólar e do euro, Ibovespa, Dow Jones, S&P 500, Nasdaq, bitcoin, Selic e IPCA em uma só página, atualizados ao longo do dia.",
+  "path": "/ferramentas/indicadores/index.html",
+  "nav": "",
+  "tool": "Indicadores do mercado",
+  "category": "FinanceApplication",
+  "scripts": ["/assets/js/ferramentas.js"]
+}-->
+<section class="page-hero tool-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs fade-up" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/ferramentas/">Ferramentas</a><span aria-hidden="true">/</span><span>Indicadores do mercado</span></nav>
+      <p class="eyebrow fade-up" style="--d:.1s">Consulta diária</p>
+      <h1 class="display d-lg">
+        <span class="line-mask"><span>Indicadores</span></span>
+        <span class="line-mask"><span><em>do mercado hoje.</em></span></span>
+      </h1>
+    </div>
+    <p class="lede fade-up" style="--d:.4s">Câmbio, bolsas, juros e inflação em uma página só, para acompanhar o dia antes de tomar decisões de compra, venda, importação ou investimento.</p>
+  </div>
+</section>
+
+<section class="band tool-band">
+  <div class="wrap">
+    <div class="tool-overlap" data-tool="indicadores">
+      <div class="tool-card ind-section" id="moedas">
+        <h2>Moedas em reais</h2>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Moeda</th><th class="num">Cotação</th><th class="num">Variação no dia</th><th class="num">Atualizado</th></tr></thead><tbody>
+          <tr data-row="USD"><td><strong>Dólar comercial</strong> (USD)</td><td class="num" data-val>—</td><td class="num" data-chg>—</td><td class="num" data-when></td></tr>
+          <tr data-row="EUR"><td><strong>Euro</strong> (EUR)</td><td class="num" data-val>—</td><td class="num" data-chg>—</td><td class="num" data-when></td></tr>
+          <tr data-row="GBP"><td><strong>Libra esterlina</strong> (GBP)</td><td class="num" data-val>—</td><td class="num" data-chg>—</td><td class="num" data-when></td></tr>
+          <tr data-row="CNY"><td><strong>Yuan chinês</strong> (CNY)</td><td class="num" data-val>—</td><td class="num" data-chg>—</td><td class="num" data-when></td></tr>
+          <tr data-row="ARS"><td><strong>Peso argentino</strong> (ARS)</td><td class="num" data-val>—</td><td class="num" data-chg>—</td><td class="num" data-when></td></tr>
+          <tr data-row="BTC"><td><strong>Bitcoin</strong> (BTC)</td><td class="num" data-val>—</td><td class="num" data-chg>—</td><td class="num" data-when></td></tr>
+        </tbody></table></div>
+        <p class="tool-note">Quer converter um valor? Use o <a href="/ferramentas/conversor-de-moedas/" style="color:var(--orange-deep)">conversor de moedas</a>.</p>
+      </div>
+
+      <div class="tool-card ind-section" id="bolsas">
+        <h2>Bolsas de valores</h2>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Índice</th><th class="num">Pontos</th><th class="num">Variação no dia</th><th class="num">Atualizado</th></tr></thead><tbody>
+          <tr data-row="IBOV"><td><strong>Ibovespa</strong> · B3, Brasil</td><td class="num" data-val>—</td><td class="num" data-chg>—</td><td class="num" data-when></td></tr>
+          <tr data-row="DJI"><td><strong>Dow Jones</strong> · EUA</td><td class="num" data-val>—</td><td class="num" data-chg>—</td><td class="num" data-when></td></tr>
+          <tr data-row="SPX"><td><strong>S&amp;P 500</strong> · EUA</td><td class="num" data-val>—</td><td class="num" data-chg>—</td><td class="num" data-when></td></tr>
+          <tr data-row="IXIC"><td><strong>Nasdaq</strong> · EUA</td><td class="num" data-val>—</td><td class="num" data-chg>—</td><td class="num" data-when></td></tr>
+        </tbody></table></div>
+        <p class="tool-note">Cotações das bolsas com atraso de cerca de 15 minutos. Fora do horário de pregão, aparece o último fechamento.</p>
+      </div>
+
+      <div class="tool-card ind-section" id="juros">
+        <h2>Juros e inflação no Brasil</h2>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Indicador</th><th class="num">Valor</th><th class="num">Referência</th></tr></thead><tbody>
+          <tr data-row="SELIC"><td><strong>Taxa Selic</strong> (meta, ao ano)</td><td class="num" data-val>—</td><td class="num" data-when></td></tr>
+          <tr data-row="IPCA"><td><strong>IPCA</strong> (inflação acumulada em 12 meses)</td><td class="num" data-val>—</td><td class="num" data-when></td></tr>
+        </tbody></table></div>
+        <p class="tool-note">Fonte: Banco Central do Brasil. Simule rendimentos na <a href="/ferramentas/calculadora-de-juros-compostos/" style="color:var(--orange-deep)">calculadora de juros compostos</a>.</p>
+      </div>
+      <p class="ind-updated" data-updated></p>
+    </div>
+  </div>
+</section>
+
+<section class="band is-paper-2">
+  <div class="wrap tool-content">
+    <div class="prose">
+      <h2>O que cada indicador mostra</h2>
+      <p><strong>Dólar comercial</strong> é a cotação usada entre empresas, em importações e exportações. Ele afeta o preço de combustíveis, eletrônicos, insumos e de quase tudo que tem componente importado.</p>
+      <p><strong>Ibovespa</strong> é o principal índice da bolsa brasileira, a B3. Reúne as ações mais negociadas e funciona como termômetro do humor dos investidores com as empresas do país.</p>
+      <p><strong>Dow Jones</strong> acompanha 30 grandes empresas americanas. O <strong>S&amp;P 500</strong> é mais amplo, com as 500 maiores, e a <strong>Nasdaq</strong> concentra empresas de tecnologia. O que acontece em Nova York costuma influenciar o pregão brasileiro no mesmo dia.</p>
+      <p><strong>Selic</strong> é a taxa básica de juros, definida pelo Copom a cada 45 dias. Ela serve de base para empréstimos, financiamentos e aplicações de renda fixa. <strong>IPCA</strong> é a inflação oficial, medida pelo IBGE.</p>
+    </div>
+    <div class="prose">
+      <h2>Como usar no dia a dia do negócio</h2>
+      <ul>
+        <li><strong>Precificação:</strong> se você vende produtos importados, acompanhe o dólar antes de reajustar a tabela.</li>
+        <li><strong>Compras no exterior:</strong> negociar o pagamento em um dia de dólar mais baixo pode reduzir o custo do pedido.</li>
+        <li><strong>Caixa da empresa:</strong> com a Selic alta, dinheiro parado em conta perde para aplicações simples de renda fixa.</li>
+        <li><strong>Reajustes:</strong> o IPCA é a referência mais usada para corrigir contratos, aluguéis e preços.</li>
+      </ul>
+      <p class="disclaimer">Dados para consulta, com atraso e sem garantia de exatidão. Não são recomendação de compra ou venda. Fontes: AwesomeAPI (moedas), Yahoo Finance (bolsas) e Banco Central do Brasil (Selic e IPCA).</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2 class="h2">Dúvidas sobre os <em>indicadores.</em></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Com que frequência os valores são atualizados? {{icon:plus}}</summary><p>As cotações são consultadas a cada poucos minutos durante o dia. As bolsas têm atraso de cerca de 15 minutos. Selic e IPCA mudam só quando o Copom decide ou o IBGE divulga o índice do mês.</p></details>
+      <details><summary>Por que o dólar daqui é diferente do banco? {{icon:plus}}</summary><p>Aqui aparece o dólar comercial, a referência do mercado. Bancos e casas de câmbio somam spread e, conforme a operação, IOF; por isso o dólar turismo e o do cartão ficam mais caros.</p></details>
+      <details><summary>O que significa o Ibovespa subir 1%? {{icon:plus}}</summary><p>Que o valor médio da carteira de ações que compõe o índice subiu 1% em relação ao fechamento do dia anterior. Ações isoladas podem ter subido ou caído bem mais que isso.</p></details>
+      <details><summary>Os indicadores aparecem em outras páginas do site? {{icon:plus}}</summary><p>Sim. A faixa no alto de todas as páginas mostra dólar, euro, Ibovespa, Dow Jones, S&amp;P 500, Nasdaq, bitcoin e Selic. Clique em qualquer um para voltar a esta página.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band-sm is-paper-2">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:24px">Outras ferramentas</p>
+    {{tools:indicadores}}
+  </div>
+</section>

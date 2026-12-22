@@ -1,0 +1,113 @@
+<!--{
+  "title": "Polegadas para centímetros: conversor e tabela",
+  "description": "Converta polegadas em centímetros e centímetros em polegadas na hora. Inclui tabela de frações, tamanhos de TV em cm e calculadora de largura e altura da tela.",
+  "path": "/ferramentas/polegadas-para-centimetros/index.html",
+  "nav": "",
+  "tool": "Conversor de polegadas para centímetros",
+  "scripts": ["/assets/js/ferramentas.js"]
+}-->
+<section class="page-hero tool-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs fade-up" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/ferramentas/">Ferramentas</a><span aria-hidden="true">/</span><span>Polegadas para centímetros</span></nav>
+      <p class="eyebrow fade-up" style="--d:.1s">Conversor de medidas</p>
+      <h1 class="display d-lg">
+        <span class="line-mask"><span>Polegadas para</span></span>
+        <span class="line-mask"><span><em>centímetros.</em></span></span>
+      </h1>
+    </div>
+    <p class="lede fade-up" style="--d:.4s">Digite em qualquer um dos campos e a conversão aparece na hora, nos dois sentidos. Uma polegada vale exatamente 2,54 centímetros.</p>
+  </div>
+</section>
+
+<section class="band tool-band">
+  <div class="wrap">
+    <div class="tool-card tool-overlap" data-tool="polegadas">
+      <h2>Converter polegadas e centímetros</h2>
+      <div class="tool-row has-swap">
+        <div class="field"><label for="pol-in">Polegadas (″)</label><input id="pol-in" name="inch" inputmode="decimal" autocomplete="off" value="1"></div>
+        <span class="swap-btn" aria-hidden="true">{{icon:swap}}</span>
+        <div class="field"><label for="pol-cm">Centímetros (cm)</label><input id="pol-cm" name="cm" inputmode="decimal" autocomplete="off" value="2,54"></div>
+      </div>
+      <div class="quick" aria-label="Valores comuns">
+        <button type="button" data-inch="0,5">½″</button><button type="button" data-inch="6">6″</button><button type="button" data-inch="12">12″</button><button type="button" data-inch="15,6">15,6″ (notebook)</button><button type="button" data-inch="27">27″ (monitor)</button><button type="button" data-inch="55">55″ (TV)</button><button type="button" data-inch="29">aro 29</button>
+      </div>
+      <div class="tool-result" aria-live="polite"><span class="big" data-out></span><p>Fórmula: centímetros = polegadas × 2,54</p></div>
+    </div>
+
+    <div class="tool-card" data-screen>
+      <h2>Tamanho real da tela (TV, monitor, celular)</h2>
+      <p class="tool-note" style="margin:-8px 0 20px">A medida em polegadas das telas é a <strong>diagonal</strong>. Veja quanto ela ocupa de largura e altura.</p>
+      <div class="tool-row">
+        <div class="field"><label for="scr-d">Tamanho da tela (polegadas)</label><input id="scr-d" name="diag" inputmode="decimal" autocomplete="off" value="55"></div>
+        <div class="field"><label for="scr-r">Formato</label><select id="scr-r" name="ratio"><option value="16:9">16:9 (TVs e a maioria dos monitores)</option><option value="21:9">21:9 (monitor ultrawide)</option><option value="16:10">16:10 (notebooks)</option><option value="4:3">4:3 (telas antigas, iPad)</option><option value="19.5:9">19,5:9 (celulares)</option></select></div>
+      </div>
+      <div class="tool-result" aria-live="polite"><span class="big" data-out></span><p data-diag-cm></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band is-paper-2">
+  <div class="wrap tool-content">
+    <div class="prose">
+      <h2>Como converter polegadas em centímetros</h2>
+      <p>A polegada é uma unidade do sistema imperial, usada sobretudo nos Estados Unidos e no Reino Unido. Desde 1959 ela é definida como exatamente <strong>2,54 centímetros</strong>, então a conta é sempre a mesma:</p>
+      <p class="formula">cm = polegadas × 2,54<br>polegadas = cm ÷ 2,54</p>
+      <p>Exemplo: um monitor de 24 polegadas tem 24 × 2,54 = <strong>60,96 cm</strong> de diagonal. No sentido contrário, uma peça de 30 cm tem 30 ÷ 2,54 ≈ <strong>11,81 polegadas</strong>.</p>
+      <h2>Onde a polegada aparece no dia a dia</h2>
+      <ul>
+        <li><strong>Telas:</strong> TVs, monitores, notebooks e celulares são vendidos pela diagonal em polegadas.</li>
+        <li><strong>Roupas importadas:</strong> calças jeans usam polegadas na cintura (W) e no comprimento (L). Uma calça 32/34 tem cerca de 81 cm de cintura e 86 cm de perna.</li>
+        <li><strong>Rodas e pneus:</strong> o aro (14, 15, 17, 29…) é o diâmetro da roda em polegadas.</li>
+        <li><strong>Encanamento e ferramentas:</strong> canos, conexões, brocas e chaves costumam vir em frações como ½″ e ¾″.</li>
+        <li><strong>Importação:</strong> catálogos de fornecedores dos EUA e da China trazem medidas em polegadas. Converter antes de comprar evita erro no tamanho e devolução.</li>
+      </ul>
+      <p>Para outras unidades, como pés, jardas, libras e galões, use o <a href="/ferramentas/conversor-de-medidas/">conversor de medidas</a>.</p>
+    </div>
+    <div class="tables-grid">
+      <div>
+        <h3>Tamanhos de TV em centímetros (16:9)</h3>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>TV</th><th class="num">Diagonal</th><th class="num">Largura × altura</th></tr></thead><tbody><tr><td>24″</td><td class="num">61 cm</td><td class="num">53,1 × 29,9 cm</td></tr><tr><td>32″</td><td class="num">81,3 cm</td><td class="num">70,8 × 39,8 cm</td></tr><tr><td>40″</td><td class="num">101,6 cm</td><td class="num">88,6 × 49,8 cm</td></tr><tr><td>43″</td><td class="num">109,2 cm</td><td class="num">95,2 × 53,5 cm</td></tr><tr><td>50″</td><td class="num">127 cm</td><td class="num">110,7 × 62,3 cm</td></tr><tr><td>55″</td><td class="num">139,7 cm</td><td class="num">121,8 × 68,5 cm</td></tr><tr><td>58″</td><td class="num">147,3 cm</td><td class="num">128,4 × 72,2 cm</td></tr><tr><td>65″</td><td class="num">165,1 cm</td><td class="num">143,9 × 80,9 cm</td></tr><tr><td>70″</td><td class="num">177,8 cm</td><td class="num">155 × 87,2 cm</td></tr><tr><td>75″</td><td class="num">190,5 cm</td><td class="num">166 × 93,4 cm</td></tr><tr><td>85″</td><td class="num">215,9 cm</td><td class="num">188,2 × 105,8 cm</td></tr><tr><td>98″</td><td class="num">248,9 cm</td><td class="num">217 × 122 cm</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="tables-grid">
+      <div>
+        <h3>Polegadas em centímetros</h3>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Polegadas</th><th class="num">Centímetros</th></tr></thead><tbody><tr><td>1″</td><td class="num">2,54 cm</td></tr><tr><td>2″</td><td class="num">5,08 cm</td></tr><tr><td>3″</td><td class="num">7,62 cm</td></tr><tr><td>4″</td><td class="num">10,16 cm</td></tr><tr><td>5″</td><td class="num">12,7 cm</td></tr><tr><td>6″</td><td class="num">15,24 cm</td></tr><tr><td>7″</td><td class="num">17,78 cm</td></tr><tr><td>8″</td><td class="num">20,32 cm</td></tr><tr><td>9″</td><td class="num">22,86 cm</td></tr><tr><td>10″</td><td class="num">25,4 cm</td></tr><tr><td>11″</td><td class="num">27,94 cm</td></tr><tr><td>12″</td><td class="num">30,48 cm</td></tr><tr><td>14″</td><td class="num">35,56 cm</td></tr><tr><td>15″</td><td class="num">38,1 cm</td></tr><tr><td>16″</td><td class="num">40,64 cm</td></tr><tr><td>18″</td><td class="num">45,72 cm</td></tr><tr><td>20″</td><td class="num">50,8 cm</td></tr><tr><td>24″</td><td class="num">60,96 cm</td></tr><tr><td>26″</td><td class="num">66,04 cm</td></tr><tr><td>27″</td><td class="num">68,58 cm</td></tr><tr><td>29″</td><td class="num">73,66 cm</td></tr><tr><td>30″</td><td class="num">76,2 cm</td></tr><tr><td>32″</td><td class="num">81,28 cm</td></tr><tr><td>36″</td><td class="num">91,44 cm</td></tr></tbody></table></div>
+      </div>
+      <div>
+        <h3>Frações de polegada</h3>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Fração</th><th class="num">Centímetros</th></tr></thead><tbody><tr><td>1/8″</td><td class="num">0,318 cm</td></tr><tr><td>1/4″</td><td class="num">0,635 cm</td></tr><tr><td>3/8″</td><td class="num">0,953 cm</td></tr><tr><td>1/2″</td><td class="num">1,27 cm</td></tr><tr><td>5/8″</td><td class="num">1,588 cm</td></tr><tr><td>3/4″</td><td class="num">1,905 cm</td></tr><tr><td>7/8″</td><td class="num">2,223 cm</td></tr></tbody></table></div>
+      </div>
+      <div>
+        <h3>Centímetros em polegadas</h3>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Centímetros</th><th class="num">Polegadas</th></tr></thead><tbody><tr><td>1 cm</td><td class="num">0,39″</td></tr><tr><td>5 cm</td><td class="num">1,97″</td></tr><tr><td>10 cm</td><td class="num">3,94″</td></tr><tr><td>15 cm</td><td class="num">5,91″</td></tr><tr><td>20 cm</td><td class="num">7,87″</td></tr><tr><td>25 cm</td><td class="num">9,84″</td></tr><tr><td>30 cm</td><td class="num">11,81″</td></tr><tr><td>40 cm</td><td class="num">15,75″</td></tr><tr><td>50 cm</td><td class="num">19,69″</td></tr><tr><td>60 cm</td><td class="num">23,62″</td></tr><tr><td>70 cm</td><td class="num">27,56″</td></tr><tr><td>80 cm</td><td class="num">31,5″</td></tr><tr><td>90 cm</td><td class="num">35,43″</td></tr><tr><td>100 cm</td><td class="num">39,37″</td></tr><tr><td>150 cm</td><td class="num">59,06″</td></tr><tr><td>200 cm</td><td class="num">78,74″</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2 class="h2">Dúvidas sobre <em>polegadas.</em></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Quantos centímetros tem 1 polegada? {{icon:plus}}</summary><p>Exatamente 2,54 centímetros, ou 25,4 milímetros. O valor é fixo por acordo internacional desde 1959.</p></details>
+      <details><summary>Quantos centímetros tem uma TV de 50 polegadas? {{icon:plus}}</summary><p>A diagonal tem 127 cm. Em formato 16:9, a área da imagem mede cerca de 110,7 cm de largura por 62,3 cm de altura. Com a moldura, a TV fica alguns centímetros maior.</p></details>
+      <details><summary>Qual o símbolo de polegada? {{icon:plus}}</summary><p>Usam-se aspas duplas (″ ou ") depois do número, como em 32″, ou a abreviação "pol". Em inglês, a abreviação é "in", de inch.</p></details>
+      <details><summary>Polegada e pé são a mesma coisa? {{icon:plus}}</summary><p>Não. Um pé (foot) tem 12 polegadas, o que dá 30,48 cm. Uma jarda tem 3 pés, ou 91,44 cm.</p></details>
+      <details><summary>Como medir uma tela em polegadas com uma régua? {{icon:plus}}</summary><p>Meça em centímetros de um canto da imagem até o canto oposto, na diagonal, sem contar a moldura. Divida o resultado por 2,54. Uma diagonal de 140 cm corresponde a uma tela de cerca de 55 polegadas.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band-sm is-paper-2">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:24px">Outras ferramentas</p>
+    {{tools:polegadas-para-centimetros}}
+  </div>
+</section>
